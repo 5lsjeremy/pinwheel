@@ -1,0 +1,7 @@
+﻿{
+  "schema": "pinwheel.asset-manifest.v1",
+  "assets": {
+    "Bowling": { "file": "bowling-lane.glb", "footprint": [3, 7], "status": "awaiting-mesh" },
+    "Arcade": { "file": "arcade-cabinet.glb", "footprint": [2, 2], "status": "awaiting-mesh" }
+  }
+}
