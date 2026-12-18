@@ -4,3 +4,11 @@ ops/
 .env
 .env.*
 *.log
+
+# Pinwheel generated and licensed assets
+**/bin/
+**/obj/
+dependencies/wilds/*.dll
+public/assets/foundry/
+public/tools/foundry-viewer/public/assets/
+public/prefabs/*.backup-*

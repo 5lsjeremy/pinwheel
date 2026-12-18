@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="QSL"><HintPath>..\..\dependencies\wilds\QSL.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="WildsEngine.Core"><HintPath>..\..\dependencies\wilds\WildsEngine.Core.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Wilds.Entities"><HintPath>..\..\dependencies\wilds\Wilds.Entities.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="WildsEngine.Discoveries"><HintPath>..\..\dependencies\wilds\WildsEngine.Discoveries.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="WildsEngine.Qsl"><HintPath>..\..\dependencies\wilds\WildsEngine.Qsl.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

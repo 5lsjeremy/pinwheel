@@ -1,0 +1,3879 @@
+{
+  "schemaVersion": "1.0",
+  "collection": "FoundryStudios.Arcade",
+  "engine": "BabylonJS",
+  "assetCount": 90,
+  "generatedAt": "2026-12-18T15:50:35.3060088-05:00",
+  "prefabs": [
+    {
+      "id": "foundry.arcade.airhockey-puck",
+      "name": "AirHockey_Puck",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/AirHockey_Puck.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "56B67FFE8A63439A1F26712B16F62F0A2743EA2DADA410C5360AC8665536AE69",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "gameplay-prop",
+      "placeable": false,
+      "interactive": false,
+      "parentAsset": "foundry.arcade.airhockeytable",
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.airhockeytable",
+      "name": "AirHockeyTable",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/AirHockeyTable.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "AD0FB678C7C73C08C39F98ED594BEFECCBC18BF155AC86361965C8D1085948F2",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.arcademachine1",
+      "name": "ArcadeMachine1",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/ArcadeMachine1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "4BCDE4D3AC6083DA18D3DCD68356C77DEECE2DCC3847D9100B7EED6CBCC65A98",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.arcademachine2",
+      "name": "ArcadeMachine2",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/ArcadeMachine2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "4F7CD9651AC3D3E6854F2EA989E6DC51277EE30F9F843E3EEEFA3B4F7C49DB9C",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.autolamp1holder1",
+      "name": "AutoLamp1Holder1",
+      "category": "lighting",
+      "placement": "mounted",
+      "assetUrl": "/assets/foundry/arcade/Meshes/AutoLamp1Holder1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "20AA655992C5492231D720A88C3BC8AFAD19462443C63D973E4251BD1E203703",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.autolamp1holder2",
+      "name": "AutoLamp1Holder2",
+      "category": "lighting",
+      "placement": "mounted",
+      "assetUrl": "/assets/foundry/arcade/Meshes/AutoLamp1Holder2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "DBAD0F78B7DDFA6934A58E5539F7740E84C2337DB8CD47F96F9EE827726803E1",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.autolamp1light",
+      "name": "AutoLamp1Light",
+      "category": "lighting",
+      "placement": "mounted",
+      "assetUrl": "/assets/foundry/arcade/Meshes/AutoLamp1Light.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "95B6BF45C221E4105C5B3B791AC19E84979B642AF5E12CDCEA0BDDC299741CFC",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.bascketball1",
+      "name": "BascketBall1",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/BascketBall1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "85313E89E30D8939B4697E31EBB50354AA59F16FD60EEFC26A8308E40033355E",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "gameplay-prop",
+      "placeable": false,
+      "interactive": false,
+      "parentAsset": "foundry.arcade.basketballmachine",
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.bascketball2",
+      "name": "BascketBall2",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/BascketBall2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "C13CCC4B7B200C8AF06D843B7BDD0F916952FABCFBCEE93C9CD2C0917B626DCA",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "gameplay-prop",
+      "placeable": false,
+      "interactive": false,
+      "parentAsset": "foundry.arcade.basketballmachine",
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.bascketball3",
+      "name": "BascketBall3",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/BascketBall3.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "36BDEB06C5B2EAC8B803235F7F7BE8CF5B21077B92840C8D1CCD8769822070DE",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "gameplay-prop",
+      "placeable": false,
+      "interactive": false,
+      "parentAsset": "foundry.arcade.basketballmachine",
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.bascketball4",
+      "name": "BascketBall4",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/BascketBall4.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "47D5F4B1A7391F0A9CCCF15BDCBD7FF1C8436D92C130CE38E7159A1BEB23FEF1",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "gameplay-prop",
+      "placeable": false,
+      "interactive": false,
+      "parentAsset": "foundry.arcade.basketballmachine",
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.basketballmachine",
+      "name": "BasketBallMachine",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/BasketBallMachine.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "0DC6C956EA43224DB63F56C729DB5B757F834066171B817E23377D8846A1DCA7",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.box1",
+      "name": "Box1",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Box1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "44C821C83C83903D83116C896E503F456EF93AFF78A12A3B6C03A73A1FE72125",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "decoration",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.box2",
+      "name": "Box2",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Box2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "921D4E452FD1B49C45BD232427B098CF445170F3C72B53E44318C2E62CE4B2C1",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "decoration",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.box3",
+      "name": "Box3",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Box3.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "A43703558A3F67E7D364C289B1B76385B6B5D79E12445C07F4B517A53EBEE4A9",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "decoration",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.box4",
+      "name": "Box4",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Box4.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "ECFFA567D42A0EB2A6A9077DF6AAA2173EBA5F136B80437F43278CD9F4172946",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "decoration",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.box5",
+      "name": "Box5",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Box5.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "FEA65FBA8E4009719E3264F80466A976454DA797D3FA6C280C39FA3334D8A53D",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "decoration",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.box6",
+      "name": "Box6",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Box6.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "F1546ADFEAE5BC46DA854DECFAB0AF3C66307EB9D2C472D63D3BD2269F7D55D7",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "decoration",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.box7",
+      "name": "Box7",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Box7.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "4F3D5040D3E8328A134B3D6E1317E571F7AB0489422E6B8B04996DA8419F01A1",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "decoration",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.ceiling",
+      "name": "Ceiling",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Ceiling.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "1D2A9A33CB14677212D7C10AED5F0A28FE67A290692C22C818AF137CE42A41B6",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.ceilinglamp1",
+      "name": "CeilingLamp1",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/CeilingLamp1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "C900DFEA2543BB2844847F52C812E3A0BB9CF40BA7F4187FEB0DD0EB7387FE81",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.ceilingpipe1",
+      "name": "CeilingPipe1",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/CeilingPipe1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "D83975717E4B1EC4B110C576D00338BC394B2460BA24090260C65442DC603FF5",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.ceilingpipe1-curved",
+      "name": "CeilingPipe1_Curved",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/CeilingPipe1_Curved.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "83C70FFE0B164BD709EF08D38B4D211E132232083680AA8E592B397C256B68D0",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.ceilingpipe2",
+      "name": "CeilingPipe2",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/CeilingPipe2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "D85CE7132AC6CAE14C521238353AAB6AC960234177EDCFFCA9ECC8F3E5206C46",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.ceilingpipe2-curved",
+      "name": "CeilingPipe2_Curved",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/CeilingPipe2_Curved.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "031CF3F53747BE67DAD2EF78C1C54438BB7D70754DD5B0550E5D4044419B6F67",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.clawmachine1",
+      "name": "ClawMachine1",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/ClawMachine1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "FF76F61BFCC13E63277AE2D797B4B8EC2D0DD09DB761F2557394DFA747EAEDA6",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.clawmachine2",
+      "name": "ClawMachine2",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/ClawMachine2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "C610BBDD02108C76E19840DE9446F267E0870041622D457C14A57E50092654DB",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.countertable",
+      "name": "CounterTable",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/CounterTable.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "68CBA08E02CB2E25F1CA07170B9CE52A4ABDB87A0F2DF98BA05E2E44E345B5F6",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Snacks",
+      "role": "service-counter",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.countertable-cornerr",
+      "name": "CounterTable_CornerR",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/CounterTable_CornerR.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "678C499D8E5C5AF7298D652057D1328A0566C01564B7EFB1CDC9557A0B6BCDFC",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Snacks",
+      "role": "service-counter",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.dancingmachine",
+      "name": "DancingMachine",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/DancingMachine.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "45F3209CE6DC32DBEEABBB4DA6140BEA0B23F85EAB08A4C027339CE56D8B1886",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.divider",
+      "name": "Divider",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Divider.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "A0B90CC6730F40506EF653A0B21B438E7CAEBE227A0C739246747FC8F4F62923",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Laser tag",
+      "role": "arena-component",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.divider2",
+      "name": "Divider2",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Divider2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "29E736E3A8C29990D3FE2F48245D9FB4E65750B733F10A9DB656E5ED2CB11C10",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Laser tag",
+      "role": "arena-component",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.doorframe",
+      "name": "DoorFrame",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/DoorFrame.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "F2D1BE21EB74AAB1C0A725562A8DCAA54EB7EF2FCFB626E59394EBBA58D375BA",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Reception",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.doorl",
+      "name": "DoorL",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/DoorL.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "BC158F8B7D961A760E756ED7A90F64198389B5B018395580CD3DFBA15C606A80",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Reception",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.doorr",
+      "name": "DoorR",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/DoorR.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "29CB1BF4911B30ACAEC912C6D61BAADD59E0594A0C491FD0376216BA187AA6A3",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Reception",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.drivingsimmachine",
+      "name": "DrivingSimMachine",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/DrivingSimMachine.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "1F44B50289CB679D82555F4672F303DB4984D4BAE11DB9186CAE4B2CBA970110",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.entracnedoorl",
+      "name": "EntracneDoorL",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/EntracneDoorL.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "005E75E38267F0DAB69A5BC190603F07C7FE0FAC7B29E8C6D7C177BFDB9CF6CF",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Reception",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.entracnedoorr",
+      "name": "EntracneDoorR",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/EntracneDoorR.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "3156E9E87E6AF6CD6BEA7706D4BA69895DF944072F58FF123755D0D7053615CB",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Reception",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.entrance",
+      "name": "Entrance",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Entrance.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "A9031A86AE53355B40EB5517DFDE6CB51EFA903F7979DD886AA7F0A30012F811",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Reception",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.floor",
+      "name": "Floor",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Floor.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "B1FEA2801EA3DB647BAA681EA6C3F4368E615AC2EAE7B4FA74877908AAD5BC88",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.hammer",
+      "name": "Hammer",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Hammer.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "56355010B4549EF94616DCA522E782A29DBA32D0FAD1DA71BC5A348A336CF312",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "gameplay-component",
+      "placeable": false,
+      "interactive": false,
+      "parentAsset": "foundry.arcade.hammermachine",
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.hammermachine",
+      "name": "HammerMachine",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/HammerMachine.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "C70C711A5EBFF79490B43A760B0AA18BEDE23E61E52FEEC70037ABD7A684FC78",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.hammermachine-target",
+      "name": "HammerMachine_Target",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/HammerMachine_Target.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "CE6055172F7A9642461AF8036CB2F8AFC8D9B773BBEB84C3F8DD2473037E6805",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "gameplay-component",
+      "placeable": false,
+      "interactive": false,
+      "parentAsset": "foundry.arcade.hammermachine",
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.lightrod-curved",
+      "name": "LightRod_Curved",
+      "category": "lighting",
+      "placement": "mounted",
+      "assetUrl": "/assets/foundry/arcade/Meshes/LightRod_Curved.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "62D88144F0223674227AE1B560BF8537AAFE33CC294FCB3B163E75B69BB8AF7A",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.lightrod-full",
+      "name": "LightRod_Full",
+      "category": "lighting",
+      "placement": "mounted",
+      "assetUrl": "/assets/foundry/arcade/Meshes/LightRod_Full.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "FCF141D19759F09676658940C67045E6181976262F34E5091BA7B9BFF40F1BCA",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.lightrod-half",
+      "name": "LightRod_Half",
+      "category": "lighting",
+      "placement": "mounted",
+      "assetUrl": "/assets/foundry/arcade/Meshes/LightRod_Half.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "3929DD12754A1C9433B125AEC4C05EA6DCFDD198D911FA9D38BE444FCE2E9F46",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.lightrod-small",
+      "name": "LightRod_Small",
+      "category": "lighting",
+      "placement": "mounted",
+      "assetUrl": "/assets/foundry/arcade/Meshes/LightRod_Small.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "7961963940862CC09EC6160E5E09C01CE649B356639979D86FFC56E08CEF12CF",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.piller-large",
+      "name": "Piller_Large",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Piller_Large.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "8A29C89F51A5F56C5D1B1ABBFB08411AF7AF16F6B7107F8E08628AFEB4934A92",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.piller-medium",
+      "name": "Piller_Medium",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Piller_Medium.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "0290F74CA8CF6ED2A72CFCF5D96833DA35997761CC362D81B3FEE0D7EE7D7F39",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.railing2-corner",
+      "name": "Railing2_Corner",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Railing2_Corner.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "F2A4B17B103765385DAD2E14A1C251CC44D44E4238AFE48E70EB888976E5B63E",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Laser tag",
+      "role": "arena-component",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.railing2-large",
+      "name": "Railing2_Large",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Railing2_Large.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "022B07F05D48C0B3FA9537184569C36143C2EEA90CF95A415C5B16D6B80E4C11",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Laser tag",
+      "role": "arena-component",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.railing2-small",
+      "name": "Railing2_Small",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Railing2_Small.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "72F8D944B467B7139083D30D09EB8DE48AD8F63374A3061F28DB82BDA266942D",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Laser tag",
+      "role": "arena-component",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.railing2-stairs",
+      "name": "Railing2_Stairs",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Railing2_Stairs.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "F016AAFC74597BE0D0BE9D11D3FFBDBD730DCB462E550FFE789446566F806417",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Laser tag",
+      "role": "arena-component",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.shelf",
+      "name": "Shelf",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Shelf.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "45B3E087C6BD3F84FADA7C666254A00722DA640FBC7807D7EA55F5A4126F2F58",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Snacks",
+      "role": "furniture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.shootingmachine",
+      "name": "ShootingMachine",
+      "category": "arcade-machine",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/ShootingMachine.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "D202F4E931C098299A1332DD85E7201C7E73AAF77957DCF45AAC8F56DB21E3F8",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "attraction",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.sofa2",
+      "name": "Sofa2",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Sofa2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "960FB0599CA03C1CFD533BDE9081ECD566BDF346E979D5CC959C71127CCD43C9",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Reception",
+      "role": "seating",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.sofa2-small",
+      "name": "Sofa2_Small",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Sofa2_Small.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "58CED986848D4BA546F1E62CD980DA56061FB07B5C26E6E467B2E9A13321322E",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Reception",
+      "role": "seating",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.stair",
+      "name": "Stair",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Stair.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "4FBB21F400B0757BAD2935BFFE5E4A1ECCD517F97D2BEB8BCE390B55FB5C35CA",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.stairsidepiller",
+      "name": "StairSidePiller",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/StairSidePiller.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "45AA42E4BD885CF44EB0C1265B70999B4DD1C2781FA0789363AFDC531B80DFDE",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.table-small",
+      "name": "Table_Small",
+      "category": "furniture",
+      "placement": "floor",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Table_Small.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "28CF4A5CF910BB5B31ED173B50B9C46865ECB8B46F2C5364E11B78F94029F988",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Snacks",
+      "role": "furniture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.textbowlingalleyexpansion",
+      "name": "TextBowlingAlleyExpansion",
+      "category": "miscellaneous",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/TextBowlingAlleyExpansion.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "C76E1C88375F9E4C49439E4B1DFCCDF02A044B9A7BF23E16545E941906CB659E",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Bowling",
+      "role": "signage",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.textbumpercarsexpansion",
+      "name": "TextBumperCarsExpansion",
+      "category": "miscellaneous",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/TextBumperCarsExpansion.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "E54D28E1E0F5417BFA21ECE4CB8767D4FB13D5B5C3792E1D5D55CC5A4FEC3406",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Laser tag",
+      "role": "optional-signage",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-car1",
+      "name": "Toy_car1",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_car1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "3670D518C1729096B921603E53914927C1C1E167AE8BBED6C5322B1230410B40",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-car2",
+      "name": "Toy_car2",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_car2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "E11AAEB64627BA12E4B2D5308F6EE0B6A0B23AAB30ED9E65EBBBAE554FDEA4E8",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-car3",
+      "name": "Toy_car3",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_car3.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "EB95B9EE11EF8BFE210237D81FBB9DF3ADDC82BB01F6971799C64B250C85162C",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-doll",
+      "name": "Toy_doll",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_doll.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "8493387BF8320C7E904F4B824D1AD44B185FEF9617F46F5493F1759F8CF75E7B",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-plane1",
+      "name": "Toy_plane1",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_plane1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "C5546EAE96C36A9810CB0E019CF7282964FC2527C22732EA0F82F86AADB7F934",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-plane2",
+      "name": "Toy_plane2",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_plane2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "602E13375533B44753D03C307E33AD9B30E9D018BE1B3D9D46D88E224AB0D614",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-robot",
+      "name": "Toy_robot",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_robot.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "A54D35AC72D75882F9EEFCDCE473CF74E2F5ED7FC4C82B3B9866919BA16F208D",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-rubikscube",
+      "name": "Toy_rubiksCube",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_rubiksCube.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "4FBA2B71ADD86621D9FE14C6343B7D2629923DC0E18A7F17C3F544D7BCE72C81",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-teddy1",
+      "name": "Toy_teddy1",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_teddy1.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "AF9D217BF25BF2A4CD82AE381E36501E005BFCF72E86F685E6D3DC714F366067",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-teddy2",
+      "name": "Toy_teddy2",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_teddy2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "F8105CDFEFC1D3D94D26E33C253E93F850820C1D410A227B9A07E4AB96027206",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-torus",
+      "name": "Toy_torus",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_torus.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "B3EBF79E267980E781CAA8F86A9ADBFAB00301FA9AF94C3959647E7F66A853B6",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.toy-truck",
+      "name": "Toy_truck",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Toy_truck.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "96EA9AE95AA09796F16F976975B9ADC4180E2306800CBBB4AA6696561026C338",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Arcade",
+      "role": "prize-prop",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.trashcan2",
+      "name": "Trashcan2",
+      "category": "prop",
+      "placement": "free",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Trashcan2.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "3A5B1B6EF839D0CD8D8FF782E375B4AA0AEAB6F2BBFDD3BEC38307C0965FE409",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Snacks",
+      "role": "furniture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.tubelights",
+      "name": "TubeLights",
+      "category": "lighting",
+      "placement": "mounted",
+      "assetUrl": "/assets/foundry/arcade/Meshes/TubeLights.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "221983E32A8D24744B1DCCE6736CDE0BB912CC81D12BDD872178DCC269557FFB",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wall-large",
+      "name": "Wall_large",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Wall_large.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "1FBE678943274718756A2732F5AD63DD77FEC04E90DC3C62CECED20126D07155",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wall-medium",
+      "name": "Wall_Medium",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Wall_Medium.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "926B75F0FBF113EC2BA1DA77F8892BEB15F79425321DDAB9A2C36FB549519787",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wall-railingend",
+      "name": "Wall_RailingEnd",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Wall_RailingEnd.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "0B22B17A5E1F523753796065C0CA76EA0D1569C6CC293606DA3DB28BC338D3B8",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallcurvedl-large",
+      "name": "WallCurvedL_Large",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallCurvedL_Large.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "0359EFDE33FA76DA3FD2D378CDC60D0D37C68A435DA3BACC14F65E4ADBF6A039",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallcurvedl-medium",
+      "name": "WallCurvedL_Medium",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallCurvedL_Medium.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "EC8C818D81A011EAE51B47BC0903C74F9C24F8A7E36F46FF6347D29D2BC4BC4B",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallcurvedr-large",
+      "name": "WallCurvedR_Large",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallCurvedR_Large.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "2C707CD2636933766A12E12C1D035B878CBAE7342FF6E1FD258F01D762086742",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallgateway-large",
+      "name": "WallGateway_Large",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallGateway_Large.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "32B539AFB50E18DB68B03221F87421A530BE617EFA23597F9121A871DA83C7D7",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallgateway-medium",
+      "name": "WallGateway_Medium",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallGateway_Medium.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "A811F9C9218BAC7A1068F7711E6150F66130B93D258CBF91D7F08875E91C9DA3",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallpaper-large",
+      "name": "Wallpaper_Large",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/Wallpaper_Large.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "F49F806299C5213843CA7F9D3421E0971CFFC0409B956CB7E4A2A13FB64B3294",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallpaper-medium",
+      "name": "WallPaper_Medium",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallPaper_Medium.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "7672A9CADEB624AB3F680972D11BE6C597F61A2099894C6A347AA086E9AA1E4A",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallpaper-small",
+      "name": "WallPaper_Small",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallPaper_Small.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "C48E2FF69B7CC87185A9011DB94B27E65998D76E1200A754A7247590B6AC5F39",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallspeaker",
+      "name": "WallSpeaker",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallSpeaker.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "DEB7E2075DC287D3936B17DFF96984DE28BF0BBAC83CC7D521A9894326C4F324",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "lighting-utility",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallthin-large",
+      "name": "WallThin_Large",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallThin_Large.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "1F38FA5D2734CB4A35C934E828BF6B76A4811D852C11864CE84F51CEA42719DC",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    },
+    {
+      "id": "foundry.arcade.wallthin-medium",
+      "name": "WallThin_Medium",
+      "category": "architecture",
+      "placement": "structural",
+      "assetUrl": "/assets/foundry/arcade/Meshes/WallThin_Medium.glb",
+      "format": "glb",
+      "source": "FoundryStudios.Arcade",
+      "sha256": "442D4E295C8C8A886E965A4EAC7A0515BF44EAE62F923FC6F257255852A2DC20",
+      "defaults": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "collision": false,
+        "snapToGrid": true
+      },
+      "certification": {
+        "geometry": "exported",
+        "visual": "reviewed",
+        "material": "visual-approved",
+        "gameplay": "not-integrated"
+      },
+      "attractionType": "Shared",
+      "role": "architecture",
+      "placeable": true,
+      "interactive": false,
+      "parentAsset": null,
+      "footprint": null,
+      "mappingStatus": "proposed"
+    }
+  ]
+}

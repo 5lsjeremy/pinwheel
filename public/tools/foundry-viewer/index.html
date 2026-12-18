@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinwheel A5 Visual Inspector</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10151e;color:#edf2fa;font-family:Segoe UI,Arial,sans-serif}
+header{padding:12px 18px;background:#1b2635;border-bottom:1px solid #364458}
+h1{font-size:19px;margin:0}
+small{color:#b6c5d7}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;padding:12px;background:#192330;align-items:center}
+button,select,input{background:#26384b;color:white;border:1px solid #50677e;border-radius:6px;padding:9px;font:inherit}
+button{cursor:pointer}
+button:hover{background:#36516b}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #7ec8ff}
+button:disabled{opacity:.5;cursor:not-allowed}
+#renderCanvas{width:100%;height:60vh;min-height:300px;display:block;touch-action:none}
+.status{padding:12px 18px;background:#1b2635}
+.flag{background:#7d3939}
+.pass{background:#23624a}
+.warning{color:#ffcf7b}
+#notes{width:100%;max-width:600px}
+#modelName{font-weight:700}
+#counter{color:#c4d3e5}
+</style>
+</head>
+<body>
+<header>
+<h1>Pinwheel A5 Visual Inspector</h1>
+<small>90 staged GLBs | Visual review workspace</small>
+</header>
+
+<div class="toolbar">
+<label for="batch">Batch</label>
+<select id="batch">
+<option value="priority">Priority review</option>
+<option value="all">All models</option>
+<option value="a55">A5.5 Outliers (30)</option>
+<option value="unreviewed">Unreviewed</option>
+<option value="suspicious">Suspicious</option>
+</select>
+
+<label for="modelSelect">Model</label>
+<select id="modelSelect"></select>
+
+<button id="previous">Previous</button>
+<button id="next">Next</button>
+<button id="sample">Sample</button>
+<button id="resetCamera">Reset Camera</button>
+<button id="diagnosticMaterial" type="button">Diagnostic Material: OFF</button>
+</div>
+
+<canvas id="renderCanvas"></canvas>
+
+<div class="status">
+<div id="modelName">Loading...</div>
+<div id="counter"></div>
+<div id="loadStatus" role="status" aria-live="polite"></div>
+</div>
+
+<div class="toolbar">
+<button id="pass" class="pass">PASS</button>
+<button id="suspicious" class="flag">Flag Suspicious</button>
+<button id="materialFix">Material Fix</button>
+<button id="geometryFix">Geometry Fix</button>
+<button id="clearReview">Clear Review</button>
+<button id="export">Export CSV</button>
+</div>
+
+<div class="toolbar">
+<label for="notes">Inspection notes</label>
+<input id="notes" type="text" placeholder="Describe anything suspicious">
+</div>
+
+<script type="module" src="/src.js"></script>
+</body>
+</html>
