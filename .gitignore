@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 dist/
 ops/
 .env
@@ -9,6 +9,5 @@ ops/
 **/bin/
 **/obj/
 dependencies/wilds/*.dll
-public/assets/foundry/
 public/tools/foundry-viewer/public/assets/
 public/prefabs/*.backup-*
