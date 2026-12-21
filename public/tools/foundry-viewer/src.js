@@ -65,7 +65,18 @@ function refreshList(preferredPath = null) {
     visible = catalog.filter(model => {
         const review = reviews.get(key(model));
 
-        if (mode === "a55") return activePack === "foundry" ? a55Outliers.has(model.name) : model.priority;
+        if (mode === "a77z") {
+    // PINWHEEL_A77Z_SAMPLE_FILTER
+    return activePack === "barrel-and-bark" &&
+        new Set([
+            "SM_Poster_04",
+            "SM_Arcade_Sign_01",
+            "SM_GameArcade_01a",
+            "SM_Claw_Machine_01",
+            "SM_SectionWall_01"
+        ]).has(model.name);
+}
+if (mode === "a55") return activePack === "foundry" ? a55Outliers.has(model.name) : model.priority;
         if (mode === "priority") return model.priority;
         if (mode === "unreviewed") return !review;
         if (mode === "suspicious") {
