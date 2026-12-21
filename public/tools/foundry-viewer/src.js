@@ -65,7 +65,7 @@ function refreshList(preferredPath = null) {
     visible = catalog.filter(model => {
         const review = reviews.get(key(model));
 
-        if (mode === "a55") return a55Outliers.has(model.name);
+        if (mode === "a55") return activePack === "foundry" ? a55Outliers.has(model.name) : model.priority;
         if (mode === "priority") return model.priority;
         if (mode === "unreviewed") return !review;
         if (mode === "suspicious") {
@@ -209,7 +209,7 @@ function saveReview(status) {
         notes: notes.value,
         reviewedAt: new Date().toISOString()
     });
-
+    persistReviews();
     const mode = batch.value;
 
     if (mode === "unreviewed" || mode === "suspicious") {
@@ -255,7 +255,7 @@ function exportCSV() {
     const anchor = document.createElement("a");
 
     anchor.href = url;
-    anchor.download = "Pinwheel-A51-Visual-Review.csv";
+    anchor.download = "Pinwheel-A76-" + activePack + "-Visual-Review.csv";
     anchor.click();
 
     URL.revokeObjectURL(url);
@@ -284,6 +284,7 @@ document.getElementById("geometryFix").onclick = () => saveReview("GEOMETRY_FIX"
 document.getElementById("clearReview").onclick = () => {
     if (!current) return;
     reviews.delete(key(current));
+    persistReviews();
     refreshList(current.path);
 };
 
@@ -300,6 +301,7 @@ notes.onchange = () => {
     const review = currentReview();
     if (review) {
         review.notes = notes.value;
+        persistReviews();
     }
 };
 
@@ -386,15 +388,105 @@ engine.runRenderLoop(() => scene.render());
 
 window.addEventListener("resize", () => engine.resize());
 
-fetch("/catalog.json")
-    .then(response => {
-        if (!response.ok) throw new Error("Catalog unavailable");
-        return response.json();
-    })
-    .then(models => {
-        catalog = models;
-        refreshList();
-    })
-    .catch(error => {
-        loadStatus.textContent = error.message;
-    });
+// PINWHEEL_A76B_MULTIPACK_V1
+const packSelect = document.getElementById("packSelect");
+const storageStatus = document.getElementById("storageStatus");
+let activePack = "foundry";
+const catalogUrls = {foundry:"/catalog.json", "barrel-and-bark":"/barrel-and-bark-catalog.json"};
+const storageKey = () => "pinwheel.a76b.reviews." + activePack;
+function storageWarning(message) { storageStatus.textContent = message; storageStatus.style.color = "#ffb878"; }
+function persistReviews() {
+    try { localStorage.setItem(storageKey(), JSON.stringify([...reviews.entries()])); storageStatus.textContent = "Autosaved"; storageStatus.style.color = "#9ee6ac"; }
+    catch (error) { storageWarning("Autosave failed: " + error.message + ". Export CSV now."); }
+}
+function restoreReviews() {
+    reviews.clear();
+    try {
+        const stored = JSON.parse(localStorage.getItem(storageKey()) || "[]");
+        if (!Array.isArray(stored)) throw new Error("Invalid saved reviews");
+        for (const row of stored) if (Array.isArray(row) && row.length === 2 && typeof row[0] === "string") reviews.set(row[0], row[1]);
+        storageStatus.textContent = "Restored " + reviews.size + " reviews";
+    } catch (error) { storageWarning("Review restoration failed: " + error.message); }
+}
+async function switchPack(pack) {
+    if (!(pack in catalogUrls)) throw new Error("Unknown asset pack");
+    const response = await fetch(catalogUrls[pack]);
+    if (!response.ok) throw new Error("Catalog unavailable: " + pack);
+    const models = await response.json();
+    if (!Array.isArray(models)) throw new Error("Invalid catalog: " + pack);
+    generation++;
+    if (loaded) { loaded.dispose(); loaded = null; }
+    current = null;
+    activePack = pack;
+    catalog = models;
+    restoreReviews();
+    const a55 = batch.querySelector('option[value="a55"]');
+    a55.textContent = pack === "foundry" ? "A5.5 Outliers (30)" : "Material variants (20)";
+    if (pack !== "foundry" && batch.value === "a55") batch.value = "priority";
+    refreshList();
+}
+packSelect.addEventListener("change", () => switchPack(packSelect.value).catch(e => { loadStatus.textContent = e.message; packSelect.value = activePack; }));
+// RFC 4180-style quoted CSV cells, including embedded newlines and escaped quotes.
+function parseReviewCSV(text) {
+    const rows = []; let row = [], cell = "", quoted = false;
+    for (let i=0;i<text.length;i++) {
+        const c=text[i];
+        if (quoted) { if (c==='"' && text[i+1]==='"') {cell+='"';i++;} else if (c==='"') quoted=false; else cell+=c; }
+        else if (c==='"') { if (cell.length) throw new Error("Malformed CSV quote"); quoted=true; }
+        else if (c===',') {row.push(cell);cell="";}
+        else if (c==='\n') {row.push(cell.replace(/\r$/, ""));rows.push(row);row=[];cell="";}
+        else cell+=c;
+    }
+    if (quoted) throw new Error("Unterminated CSV quote");
+    if (cell.length || row.length) {row.push(cell);rows.push(row);}
+    return rows;
+}
+const importFile = document.getElementById("importFile");
+document.getElementById("importButton").onclick = () => importFile.click();
+importFile.onchange = async () => {
+    const file = importFile.files?.[0]; if (!file) return;
+    try {
+        const rows = parseReviewCSV((await file.text()).replace(/^\uFEFF/, ""));
+        const headers = ["Model","Path","Priority","Status","Notes","ReviewedAt"];
+        if (JSON.stringify(rows.shift()) !== JSON.stringify(headers)) throw new Error("CSV header mismatch");
+        const paths = new Map(catalog.map(m => [m.path,m]));
+        const allowed = new Set(["PASS","SUSPICIOUS","MATERIAL_FIX","GEOMETRY_FIX","UNREVIEWED"]);
+        const incoming = new Map();
+        for (const row of rows) {
+            if (row.length !== 6) throw new Error("Invalid CSV column count");
+            const [name,path,,status,note,reviewedAt] = row;
+            const model = paths.get(path) || (activePack === "foundry" && path.startsWith("/assets/Meshes/") ? catalog.find(m => m.name === name && m.path.endsWith("/" + path.split("/").pop())) : null);
+            if (!model || model.name !== name) throw new Error("CSV asset not in selected pack: " + path);
+            if (!allowed.has(status)) throw new Error("Unknown review status: " + status);
+            if (incoming.has(model.path)) throw new Error("Duplicate CSV path: " + path);
+            if (status !== "UNREVIEWED") incoming.set(model.path,{model:name,path:model.path,priority:model.priority,status,notes:note,reviewedAt});
+        }
+        for (const [path,record] of incoming) reviews.set(path,record);
+        persistReviews(); refreshList(current?.path);
+        loadStatus.textContent = "Imported " + incoming.size + " reviews into " + activePack;
+    } catch (error) { loadStatus.textContent = "CSV import rejected: " + error.message; }
+    finally { importFile.value = ""; }
+};
+switchPack(activePack).catch(error => { loadStatus.textContent = error.message; });
+
+// PINWHEEL_A76D_AUTO_ADVANCE
+function advanceReviewSelection(previousPaths, previousPath) {
+    const oldIndex = previousPaths.indexOf(previousPath);
+    const nextPath = previousPaths[(oldIndex + 1) % previousPaths.length];
+    const nextModel = visible.find(model => model.path === nextPath);
+    if (nextModel) {
+        loadModel(nextModel);
+    } else if (visible.length) {
+        loadModel(visible[0]);
+    }
+}
+
+for (const id of ["pass","suspicious","materialFix","geometryFix","clearReview"]) {
+    const button = document.getElementById(id);
+    button.addEventListener("click", () => {
+        if (!current) return;
+        const previousPaths = visible.map(model => model.path);
+        const previousPath = current.path;
+        queueMicrotask(() => advanceReviewSelection(previousPaths, previousPath));
+    }, { capture: true });
+}

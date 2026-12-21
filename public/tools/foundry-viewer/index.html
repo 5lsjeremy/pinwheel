@@ -29,10 +29,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <body>
 <header>
 <h1>Pinwheel A5 Visual Inspector</h1>
-<small>90 staged GLBs | Visual review workspace</small>
+<small>270 GLBs across two packs | Visual review workspace</small>
 </header>
 
 <div class="toolbar">
+<label for="packSelect">Asset pack</label><select id="packSelect"><option value="foundry">Foundry (90)</option><option value="barrel-and-bark">Barrel &amp; Bark (180)</option></select>
 <label for="batch">Batch</label>
 <select id="batch">
 <option value="priority">Priority review</option>
@@ -66,7 +67,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <button id="materialFix">Material Fix</button>
 <button id="geometryFix">Geometry Fix</button>
 <button id="clearReview">Clear Review</button>
-<button id="export">Export CSV</button>
+<button id="export">Export CSV</button><button id="importButton" type="button">Import CSV</button><input id="importFile" type="file" accept=".csv,text/csv" style="display:none"><span id="storageStatus" role="status" aria-live="polite"></span>
 </div>
 
 <div class="toolbar">

@@ -1,452 +1,452 @@
-﻿[
+[
     {
         "name":  "AirHockeyTable",
-        "path":  "/assets/Meshes/AirHockeyTable.glb",
+        "path":  "/assets/foundry/arcade/Meshes/AirHockeyTable.glb",
         "priority":  false
     },
     {
         "name":  "AirHockey_Puck",
-        "path":  "/assets/Meshes/AirHockey_Puck.glb",
+        "path":  "/assets/foundry/arcade/Meshes/AirHockey_Puck.glb",
         "priority":  false
     },
     {
         "name":  "ArcadeMachine1",
-        "path":  "/assets/Meshes/ArcadeMachine1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/ArcadeMachine1.glb",
         "priority":  false
     },
     {
         "name":  "ArcadeMachine2",
-        "path":  "/assets/Meshes/ArcadeMachine2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/ArcadeMachine2.glb",
         "priority":  true
     },
     {
         "name":  "AutoLamp1Holder1",
-        "path":  "/assets/Meshes/AutoLamp1Holder1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/AutoLamp1Holder1.glb",
         "priority":  false
     },
     {
         "name":  "AutoLamp1Holder2",
-        "path":  "/assets/Meshes/AutoLamp1Holder2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/AutoLamp1Holder2.glb",
         "priority":  false
     },
     {
         "name":  "AutoLamp1Light",
-        "path":  "/assets/Meshes/AutoLamp1Light.glb",
+        "path":  "/assets/foundry/arcade/Meshes/AutoLamp1Light.glb",
         "priority":  false
     },
     {
         "name":  "BascketBall1",
-        "path":  "/assets/Meshes/BascketBall1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/BascketBall1.glb",
         "priority":  true
     },
     {
         "name":  "BascketBall2",
-        "path":  "/assets/Meshes/BascketBall2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/BascketBall2.glb",
         "priority":  true
     },
     {
         "name":  "BascketBall3",
-        "path":  "/assets/Meshes/BascketBall3.glb",
+        "path":  "/assets/foundry/arcade/Meshes/BascketBall3.glb",
         "priority":  true
     },
     {
         "name":  "BascketBall4",
-        "path":  "/assets/Meshes/BascketBall4.glb",
+        "path":  "/assets/foundry/arcade/Meshes/BascketBall4.glb",
         "priority":  true
     },
     {
         "name":  "BasketBallMachine",
-        "path":  "/assets/Meshes/BasketBallMachine.glb",
+        "path":  "/assets/foundry/arcade/Meshes/BasketBallMachine.glb",
         "priority":  true
     },
     {
         "name":  "Box1",
-        "path":  "/assets/Meshes/Box1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Box1.glb",
         "priority":  false
     },
     {
         "name":  "Box2",
-        "path":  "/assets/Meshes/Box2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Box2.glb",
         "priority":  false
     },
     {
         "name":  "Box3",
-        "path":  "/assets/Meshes/Box3.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Box3.glb",
         "priority":  false
     },
     {
         "name":  "Box4",
-        "path":  "/assets/Meshes/Box4.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Box4.glb",
         "priority":  false
     },
     {
         "name":  "Box5",
-        "path":  "/assets/Meshes/Box5.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Box5.glb",
         "priority":  false
     },
     {
         "name":  "Box6",
-        "path":  "/assets/Meshes/Box6.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Box6.glb",
         "priority":  false
     },
     {
         "name":  "Box7",
-        "path":  "/assets/Meshes/Box7.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Box7.glb",
         "priority":  false
     },
     {
         "name":  "Ceiling",
-        "path":  "/assets/Meshes/Ceiling.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Ceiling.glb",
         "priority":  false
     },
     {
         "name":  "CeilingLamp1",
-        "path":  "/assets/Meshes/CeilingLamp1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/CeilingLamp1.glb",
         "priority":  false
     },
     {
         "name":  "CeilingPipe1",
-        "path":  "/assets/Meshes/CeilingPipe1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/CeilingPipe1.glb",
         "priority":  false
     },
     {
         "name":  "CeilingPipe1_Curved",
-        "path":  "/assets/Meshes/CeilingPipe1_Curved.glb",
+        "path":  "/assets/foundry/arcade/Meshes/CeilingPipe1_Curved.glb",
         "priority":  false
     },
     {
         "name":  "CeilingPipe2",
-        "path":  "/assets/Meshes/CeilingPipe2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/CeilingPipe2.glb",
         "priority":  false
     },
     {
         "name":  "CeilingPipe2_Curved",
-        "path":  "/assets/Meshes/CeilingPipe2_Curved.glb",
+        "path":  "/assets/foundry/arcade/Meshes/CeilingPipe2_Curved.glb",
         "priority":  false
     },
     {
         "name":  "ClawMachine1",
-        "path":  "/assets/Meshes/ClawMachine1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/ClawMachine1.glb",
         "priority":  false
     },
     {
         "name":  "ClawMachine2",
-        "path":  "/assets/Meshes/ClawMachine2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/ClawMachine2.glb",
         "priority":  false
     },
     {
         "name":  "CounterTable",
-        "path":  "/assets/Meshes/CounterTable.glb",
+        "path":  "/assets/foundry/arcade/Meshes/CounterTable.glb",
         "priority":  false
     },
     {
         "name":  "CounterTable_CornerR",
-        "path":  "/assets/Meshes/CounterTable_CornerR.glb",
+        "path":  "/assets/foundry/arcade/Meshes/CounterTable_CornerR.glb",
         "priority":  false
     },
     {
         "name":  "DancingMachine",
-        "path":  "/assets/Meshes/DancingMachine.glb",
+        "path":  "/assets/foundry/arcade/Meshes/DancingMachine.glb",
         "priority":  false
     },
     {
         "name":  "Divider",
-        "path":  "/assets/Meshes/Divider.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Divider.glb",
         "priority":  false
     },
     {
         "name":  "Divider2",
-        "path":  "/assets/Meshes/Divider2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Divider2.glb",
         "priority":  false
     },
     {
         "name":  "DoorFrame",
-        "path":  "/assets/Meshes/DoorFrame.glb",
+        "path":  "/assets/foundry/arcade/Meshes/DoorFrame.glb",
         "priority":  false
     },
     {
         "name":  "DoorL",
-        "path":  "/assets/Meshes/DoorL.glb",
+        "path":  "/assets/foundry/arcade/Meshes/DoorL.glb",
         "priority":  false
     },
     {
         "name":  "DoorR",
-        "path":  "/assets/Meshes/DoorR.glb",
+        "path":  "/assets/foundry/arcade/Meshes/DoorR.glb",
         "priority":  false
     },
     {
         "name":  "DrivingSimMachine",
-        "path":  "/assets/Meshes/DrivingSimMachine.glb",
+        "path":  "/assets/foundry/arcade/Meshes/DrivingSimMachine.glb",
         "priority":  true
     },
     {
         "name":  "EntracneDoorL",
-        "path":  "/assets/Meshes/EntracneDoorL.glb",
+        "path":  "/assets/foundry/arcade/Meshes/EntracneDoorL.glb",
         "priority":  false
     },
     {
         "name":  "EntracneDoorR",
-        "path":  "/assets/Meshes/EntracneDoorR.glb",
+        "path":  "/assets/foundry/arcade/Meshes/EntracneDoorR.glb",
         "priority":  false
     },
     {
         "name":  "Entrance",
-        "path":  "/assets/Meshes/Entrance.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Entrance.glb",
         "priority":  true
     },
     {
         "name":  "Floor",
-        "path":  "/assets/Meshes/Floor.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Floor.glb",
         "priority":  false
     },
     {
         "name":  "Hammer",
-        "path":  "/assets/Meshes/Hammer.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Hammer.glb",
         "priority":  false
     },
     {
         "name":  "HammerMachine",
-        "path":  "/assets/Meshes/HammerMachine.glb",
+        "path":  "/assets/foundry/arcade/Meshes/HammerMachine.glb",
         "priority":  true
     },
     {
         "name":  "HammerMachine_Target",
-        "path":  "/assets/Meshes/HammerMachine_Target.glb",
+        "path":  "/assets/foundry/arcade/Meshes/HammerMachine_Target.glb",
         "priority":  false
     },
     {
         "name":  "LightRod_Curved",
-        "path":  "/assets/Meshes/LightRod_Curved.glb",
+        "path":  "/assets/foundry/arcade/Meshes/LightRod_Curved.glb",
         "priority":  true
     },
     {
         "name":  "LightRod_Full",
-        "path":  "/assets/Meshes/LightRod_Full.glb",
+        "path":  "/assets/foundry/arcade/Meshes/LightRod_Full.glb",
         "priority":  true
     },
     {
         "name":  "LightRod_Half",
-        "path":  "/assets/Meshes/LightRod_Half.glb",
+        "path":  "/assets/foundry/arcade/Meshes/LightRod_Half.glb",
         "priority":  true
     },
     {
         "name":  "LightRod_Small",
-        "path":  "/assets/Meshes/LightRod_Small.glb",
+        "path":  "/assets/foundry/arcade/Meshes/LightRod_Small.glb",
         "priority":  true
     },
     {
         "name":  "Piller_Large",
-        "path":  "/assets/Meshes/Piller_Large.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Piller_Large.glb",
         "priority":  false
     },
     {
         "name":  "Piller_Medium",
-        "path":  "/assets/Meshes/Piller_Medium.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Piller_Medium.glb",
         "priority":  false
     },
     {
         "name":  "Railing2_Corner",
-        "path":  "/assets/Meshes/Railing2_Corner.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Railing2_Corner.glb",
         "priority":  false
     },
     {
         "name":  "Railing2_Large",
-        "path":  "/assets/Meshes/Railing2_Large.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Railing2_Large.glb",
         "priority":  false
     },
     {
         "name":  "Railing2_Small",
-        "path":  "/assets/Meshes/Railing2_Small.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Railing2_Small.glb",
         "priority":  false
     },
     {
         "name":  "Railing2_Stairs",
-        "path":  "/assets/Meshes/Railing2_Stairs.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Railing2_Stairs.glb",
         "priority":  false
     },
     {
         "name":  "Shelf",
-        "path":  "/assets/Meshes/Shelf.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Shelf.glb",
         "priority":  true
     },
     {
         "name":  "ShootingMachine",
-        "path":  "/assets/Meshes/ShootingMachine.glb",
+        "path":  "/assets/foundry/arcade/Meshes/ShootingMachine.glb",
         "priority":  true
     },
     {
         "name":  "Sofa2",
-        "path":  "/assets/Meshes/Sofa2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Sofa2.glb",
         "priority":  false
     },
     {
         "name":  "Sofa2_Small",
-        "path":  "/assets/Meshes/Sofa2_Small.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Sofa2_Small.glb",
         "priority":  false
     },
     {
         "name":  "Stair",
-        "path":  "/assets/Meshes/Stair.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Stair.glb",
         "priority":  false
     },
     {
         "name":  "StairSidePiller",
-        "path":  "/assets/Meshes/StairSidePiller.glb",
+        "path":  "/assets/foundry/arcade/Meshes/StairSidePiller.glb",
         "priority":  false
     },
     {
         "name":  "Table_Small",
-        "path":  "/assets/Meshes/Table_Small.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Table_Small.glb",
         "priority":  false
     },
     {
         "name":  "TextBowlingAlleyExpansion",
-        "path":  "/assets/Meshes/TextBowlingAlleyExpansion.glb",
+        "path":  "/assets/foundry/arcade/Meshes/TextBowlingAlleyExpansion.glb",
         "priority":  false
     },
     {
         "name":  "TextBumperCarsExpansion",
-        "path":  "/assets/Meshes/TextBumperCarsExpansion.glb",
+        "path":  "/assets/foundry/arcade/Meshes/TextBumperCarsExpansion.glb",
         "priority":  false
     },
     {
         "name":  "Toy_car1",
-        "path":  "/assets/Meshes/Toy_car1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_car1.glb",
         "priority":  false
     },
     {
         "name":  "Toy_car2",
-        "path":  "/assets/Meshes/Toy_car2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_car2.glb",
         "priority":  false
     },
     {
         "name":  "Toy_car3",
-        "path":  "/assets/Meshes/Toy_car3.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_car3.glb",
         "priority":  false
     },
     {
         "name":  "Toy_doll",
-        "path":  "/assets/Meshes/Toy_doll.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_doll.glb",
         "priority":  false
     },
     {
         "name":  "Toy_plane1",
-        "path":  "/assets/Meshes/Toy_plane1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_plane1.glb",
         "priority":  false
     },
     {
         "name":  "Toy_plane2",
-        "path":  "/assets/Meshes/Toy_plane2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_plane2.glb",
         "priority":  false
     },
     {
         "name":  "Toy_robot",
-        "path":  "/assets/Meshes/Toy_robot.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_robot.glb",
         "priority":  false
     },
     {
         "name":  "Toy_rubiksCube",
-        "path":  "/assets/Meshes/Toy_rubiksCube.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_rubiksCube.glb",
         "priority":  false
     },
     {
         "name":  "Toy_teddy1",
-        "path":  "/assets/Meshes/Toy_teddy1.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_teddy1.glb",
         "priority":  false
     },
     {
         "name":  "Toy_teddy2",
-        "path":  "/assets/Meshes/Toy_teddy2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_teddy2.glb",
         "priority":  false
     },
     {
         "name":  "Toy_torus",
-        "path":  "/assets/Meshes/Toy_torus.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_torus.glb",
         "priority":  false
     },
     {
         "name":  "Toy_truck",
-        "path":  "/assets/Meshes/Toy_truck.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Toy_truck.glb",
         "priority":  false
     },
     {
         "name":  "Trashcan2",
-        "path":  "/assets/Meshes/Trashcan2.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Trashcan2.glb",
         "priority":  false
     },
     {
         "name":  "TubeLights",
-        "path":  "/assets/Meshes/TubeLights.glb",
+        "path":  "/assets/foundry/arcade/Meshes/TubeLights.glb",
         "priority":  true
     },
     {
         "name":  "WallCurvedL_Large",
-        "path":  "/assets/Meshes/WallCurvedL_Large.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallCurvedL_Large.glb",
         "priority":  false
     },
     {
         "name":  "WallCurvedL_Medium",
-        "path":  "/assets/Meshes/WallCurvedL_Medium.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallCurvedL_Medium.glb",
         "priority":  false
     },
     {
         "name":  "WallCurvedR_Large",
-        "path":  "/assets/Meshes/WallCurvedR_Large.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallCurvedR_Large.glb",
         "priority":  false
     },
     {
         "name":  "WallGateway_Large",
-        "path":  "/assets/Meshes/WallGateway_Large.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallGateway_Large.glb",
         "priority":  false
     },
     {
         "name":  "WallGateway_Medium",
-        "path":  "/assets/Meshes/WallGateway_Medium.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallGateway_Medium.glb",
         "priority":  false
     },
     {
         "name":  "Wallpaper_Large",
-        "path":  "/assets/Meshes/Wallpaper_Large.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Wallpaper_Large.glb",
         "priority":  false
     },
     {
         "name":  "WallPaper_Medium",
-        "path":  "/assets/Meshes/WallPaper_Medium.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallPaper_Medium.glb",
         "priority":  false
     },
     {
         "name":  "WallPaper_Small",
-        "path":  "/assets/Meshes/WallPaper_Small.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallPaper_Small.glb",
         "priority":  false
     },
     {
         "name":  "WallSpeaker",
-        "path":  "/assets/Meshes/WallSpeaker.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallSpeaker.glb",
         "priority":  false
     },
     {
         "name":  "WallThin_Large",
-        "path":  "/assets/Meshes/WallThin_Large.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallThin_Large.glb",
         "priority":  false
     },
     {
         "name":  "WallThin_Medium",
-        "path":  "/assets/Meshes/WallThin_Medium.glb",
+        "path":  "/assets/foundry/arcade/Meshes/WallThin_Medium.glb",
         "priority":  false
     },
     {
         "name":  "Wall_large",
-        "path":  "/assets/Meshes/Wall_large.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Wall_large.glb",
         "priority":  false
     },
     {
         "name":  "Wall_Medium",
-        "path":  "/assets/Meshes/Wall_Medium.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Wall_Medium.glb",
         "priority":  false
     },
     {
         "name":  "Wall_RailingEnd",
-        "path":  "/assets/Meshes/Wall_RailingEnd.glb",
+        "path":  "/assets/foundry/arcade/Meshes/Wall_RailingEnd.glb",
         "priority":  false
     }
 ]

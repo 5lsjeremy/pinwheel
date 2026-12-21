@@ -1,0 +1,902 @@
+[
+    {
+        "name":  "SM_Air_Hockey_01",
+        "path":  "/assets/barrel-and-bark/SM_Air_Hockey_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Airflow_Ventilation_01",
+        "path":  "/assets/barrel-and-bark/SM_Airflow_Ventilation_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Arcade_Sign_01",
+        "path":  "/assets/barrel-and-bark/SM_Arcade_Sign_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Arcade_Sign_02",
+        "path":  "/assets/barrel-and-bark/SM_Arcade_Sign_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Arcade_Sign_03",
+        "path":  "/assets/barrel-and-bark/SM_Arcade_Sign_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Ballon_01",
+        "path":  "/assets/barrel-and-bark/SM_Ballon_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Ballon_02",
+        "path":  "/assets/barrel-and-bark/SM_Ballon_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Ballons_01",
+        "path":  "/assets/barrel-and-bark/SM_Ballons_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Ballons_02",
+        "path":  "/assets/barrel-and-bark/SM_Ballons_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Barrel_01",
+        "path":  "/assets/barrel-and-bark/SM_Barrel_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Barrel_02",
+        "path":  "/assets/barrel-and-bark/SM_Barrel_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Basketball_01",
+        "path":  "/assets/barrel-and-bark/SM_Basketball_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Basketballs_01a",
+        "path":  "/assets/barrel-and-bark/SM_Basketballs_01a.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Basketballs_01b",
+        "path":  "/assets/barrel-and-bark/SM_Basketballs_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_BilliardBalls_01",
+        "path":  "/assets/barrel-and-bark/SM_BilliardBalls_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_BoxingArcade_01",
+        "path":  "/assets/barrel-and-bark/SM_BoxingArcade_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_BurgerFurnace_01",
+        "path":  "/assets/barrel-and-bark/SM_BurgerFurnace_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Cable_01",
+        "path":  "/assets/barrel-and-bark/SM_Cable_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Cable_02",
+        "path":  "/assets/barrel-and-bark/SM_Cable_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Cable_03",
+        "path":  "/assets/barrel-and-bark/SM_Cable_03.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Cable_04",
+        "path":  "/assets/barrel-and-bark/SM_Cable_04.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Carpet_01a",
+        "path":  "/assets/barrel-and-bark/SM_Carpet_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Carpet_01b",
+        "path":  "/assets/barrel-and-bark/SM_Carpet_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Carpet_02a",
+        "path":  "/assets/barrel-and-bark/SM_Carpet_02a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Carpet_02b",
+        "path":  "/assets/barrel-and-bark/SM_Carpet_02b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Center_Sign_01",
+        "path":  "/assets/barrel-and-bark/SM_Center_Sign_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Chess_01",
+        "path":  "/assets/barrel-and-bark/SM_Chess_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_ChickenFries_01",
+        "path":  "/assets/barrel-and-bark/SM_ChickenFries_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_CircleFries_01",
+        "path":  "/assets/barrel-and-bark/SM_CircleFries_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Claw_Machine_01",
+        "path":  "/assets/barrel-and-bark/SM_Claw_Machine_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_CoffeeCan_01",
+        "path":  "/assets/barrel-and-bark/SM_CoffeeCan_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_CoffeeMachine_01",
+        "path":  "/assets/barrel-and-bark/SM_CoffeeMachine_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Console_01",
+        "path":  "/assets/barrel-and-bark/SM_Console_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Corrugated_Wall_01",
+        "path":  "/assets/barrel-and-bark/SM_Corrugated_Wall_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Counter_01",
+        "path":  "/assets/barrel-and-bark/SM_Counter_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_CounterBend_01",
+        "path":  "/assets/barrel-and-bark/SM_CounterBend_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_CueStick_01",
+        "path":  "/assets/barrel-and-bark/SM_CueStick_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Cushion_01",
+        "path":  "/assets/barrel-and-bark/SM_Cushion_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_DartsArrow_01",
+        "path":  "/assets/barrel-and-bark/SM_DartsArrow_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_DartsArrow_02",
+        "path":  "/assets/barrel-and-bark/SM_DartsArrow_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_DartsBoard_01",
+        "path":  "/assets/barrel-and-bark/SM_DartsBoard_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_DeformedCan_01",
+        "path":  "/assets/barrel-and-bark/SM_DeformedCan_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_DeformedCan_02",
+        "path":  "/assets/barrel-and-bark/SM_DeformedCan_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_DeformedCan_03",
+        "path":  "/assets/barrel-and-bark/SM_DeformedCan_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Dish_01",
+        "path":  "/assets/barrel-and-bark/SM_Dish_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Door_01a",
+        "path":  "/assets/barrel-and-bark/SM_Door_01a.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Double_DoorFrame_01",
+        "path":  "/assets/barrel-and-bark/SM_Double_DoorFrame_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Drinks_Logo_01",
+        "path":  "/assets/barrel-and-bark/SM_Drinks_Logo_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_EdgeBricks_01",
+        "path":  "/assets/barrel-and-bark/SM_EdgeBricks_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_EnergyDrink_01",
+        "path":  "/assets/barrel-and-bark/SM_EnergyDrink_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_EnergyDrink_02",
+        "path":  "/assets/barrel-and-bark/SM_EnergyDrink_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FingerFries_01",
+        "path":  "/assets/barrel-and-bark/SM_FingerFries_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_floor_01a",
+        "path":  "/assets/barrel-and-bark/SM_floor_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_floor_01b",
+        "path":  "/assets/barrel-and-bark/SM_floor_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_floor_01c",
+        "path":  "/assets/barrel-and-bark/SM_floor_01c.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_floor_Corner_01",
+        "path":  "/assets/barrel-and-bark/SM_floor_Corner_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FoodPackage_01",
+        "path":  "/assets/barrel-and-bark/SM_FoodPackage_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FoodPackage_02",
+        "path":  "/assets/barrel-and-bark/SM_FoodPackage_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FoodSign_01",
+        "path":  "/assets/barrel-and-bark/SM_FoodSign_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FoodSign_02",
+        "path":  "/assets/barrel-and-bark/SM_FoodSign_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FoodSign_03",
+        "path":  "/assets/barrel-and-bark/SM_FoodSign_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Football_Table_01",
+        "path":  "/assets/barrel-and-bark/SM_Football_Table_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Fridge_01",
+        "path":  "/assets/barrel-and-bark/SM_Fridge_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FridgeDrinks_01",
+        "path":  "/assets/barrel-and-bark/SM_FridgeDrinks_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FridgeDrinks_02",
+        "path":  "/assets/barrel-and-bark/SM_FridgeDrinks_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_FriesPackage_01",
+        "path":  "/assets/barrel-and-bark/SM_FriesPackage_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Game_Machine_01",
+        "path":  "/assets/barrel-and-bark/SM_Game_Machine_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Game_Machine_02",
+        "path":  "/assets/barrel-and-bark/SM_Game_Machine_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Game_Shape_02",
+        "path":  "/assets/barrel-and-bark/SM_Game_Shape_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Game_Shape_03",
+        "path":  "/assets/barrel-and-bark/SM_Game_Shape_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Game_Shape_05",
+        "path":  "/assets/barrel-and-bark/SM_Game_Shape_05.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Game_Shape_06",
+        "path":  "/assets/barrel-and-bark/SM_Game_Shape_06.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Game_Shape_07",
+        "path":  "/assets/barrel-and-bark/SM_Game_Shape_07.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GameArcade_01a",
+        "path":  "/assets/barrel-and-bark/SM_GameArcade_01a.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GameArcade_01b",
+        "path":  "/assets/barrel-and-bark/SM_GameArcade_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GameMachine_01",
+        "path":  "/assets/barrel-and-bark/SM_GameMachine_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GamesSigns_01",
+        "path":  "/assets/barrel-and-bark/SM_GamesSigns_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GamesSigns_02",
+        "path":  "/assets/barrel-and-bark/SM_GamesSigns_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GamesSigns_03",
+        "path":  "/assets/barrel-and-bark/SM_GamesSigns_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GamesSigns_04",
+        "path":  "/assets/barrel-and-bark/SM_GamesSigns_04.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GamesSigns_05",
+        "path":  "/assets/barrel-and-bark/SM_GamesSigns_05.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GamesSigns_06",
+        "path":  "/assets/barrel-and-bark/SM_GamesSigns_06.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GamesSigns_07",
+        "path":  "/assets/barrel-and-bark/SM_GamesSigns_07.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GamesSigns_08",
+        "path":  "/assets/barrel-and-bark/SM_GamesSigns_08.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Garbage_01",
+        "path":  "/assets/barrel-and-bark/SM_Garbage_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Garbage_02",
+        "path":  "/assets/barrel-and-bark/SM_Garbage_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Garbage_03",
+        "path":  "/assets/barrel-and-bark/SM_Garbage_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GrillCeiling_01",
+        "path":  "/assets/barrel-and-bark/SM_GrillCeiling_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GroundNeon_01",
+        "path":  "/assets/barrel-and-bark/SM_GroundNeon_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_GroundNeon_02",
+        "path":  "/assets/barrel-and-bark/SM_GroundNeon_02.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Joystick_01",
+        "path":  "/assets/barrel-and-bark/SM_Joystick_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Juice_01",
+        "path":  "/assets/barrel-and-bark/SM_Juice_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Juice_02",
+        "path":  "/assets/barrel-and-bark/SM_Juice_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Ketchup_01",
+        "path":  "/assets/barrel-and-bark/SM_Ketchup_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Large_Pipe_2m_01",
+        "path":  "/assets/barrel-and-bark/SM_Large_Pipe_2m_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_LightPole_01",
+        "path":  "/assets/barrel-and-bark/SM_LightPole_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_MetalGrill_Wall_01",
+        "path":  "/assets/barrel-and-bark/SM_MetalGrill_Wall_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_MetalGrill_Wall_02",
+        "path":  "/assets/barrel-and-bark/SM_MetalGrill_Wall_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Monitor_01",
+        "path":  "/assets/barrel-and-bark/SM_Monitor_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Monitor_01b",
+        "path":  "/assets/barrel-and-bark/SM_Monitor_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Mustard_01",
+        "path":  "/assets/barrel-and-bark/SM_Mustard_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_Logo_01",
+        "path":  "/assets/barrel-and-bark/SM_Neon_Logo_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_Logo_03",
+        "path":  "/assets/barrel-and-bark/SM_Neon_Logo_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_Logo_04",
+        "path":  "/assets/barrel-and-bark/SM_Neon_Logo_04.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_Logo_05",
+        "path":  "/assets/barrel-and-bark/SM_Neon_Logo_05.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_Logo_06",
+        "path":  "/assets/barrel-and-bark/SM_Neon_Logo_06.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_sign_01",
+        "path":  "/assets/barrel-and-bark/SM_Neon_sign_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_sign_02",
+        "path":  "/assets/barrel-and-bark/SM_Neon_sign_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_sign_03",
+        "path":  "/assets/barrel-and-bark/SM_Neon_sign_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_sign_04",
+        "path":  "/assets/barrel-and-bark/SM_Neon_sign_04.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Neon_sign_05",
+        "path":  "/assets/barrel-and-bark/SM_Neon_sign_05.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Number1_01",
+        "path":  "/assets/barrel-and-bark/SM_Number1_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Number2_01",
+        "path":  "/assets/barrel-and-bark/SM_Number2_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Number3_01",
+        "path":  "/assets/barrel-and-bark/SM_Number3_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Peam_4m_01a",
+        "path":  "/assets/barrel-and-bark/SM_Peam_4m_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Peam_4m_01b",
+        "path":  "/assets/barrel-and-bark/SM_Peam_4m_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Pillar_4m_01a",
+        "path":  "/assets/barrel-and-bark/SM_Pillar_4m_01a.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Pillar_4m_01b",
+        "path":  "/assets/barrel-and-bark/SM_Pillar_4m_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Pillar_6m_01a",
+        "path":  "/assets/barrel-and-bark/SM_Pillar_6m_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Pillar_6m_01b",
+        "path":  "/assets/barrel-and-bark/SM_Pillar_6m_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Pool_Table_01",
+        "path":  "/assets/barrel-and-bark/SM_Pool_Table_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_PoolBall_Light_01",
+        "path":  "/assets/barrel-and-bark/SM_PoolBall_Light_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_PoolBall_Rack_01",
+        "path":  "/assets/barrel-and-bark/SM_PoolBall_Rack_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Poster_01",
+        "path":  "/assets/barrel-and-bark/SM_Poster_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Poster_02",
+        "path":  "/assets/barrel-and-bark/SM_Poster_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Poster_03",
+        "path":  "/assets/barrel-and-bark/SM_Poster_03.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Poster_04",
+        "path":  "/assets/barrel-and-bark/SM_Poster_04.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Poster_05",
+        "path":  "/assets/barrel-and-bark/SM_Poster_05.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Poster_06",
+        "path":  "/assets/barrel-and-bark/SM_Poster_06.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Racing_Sim_01",
+        "path":  "/assets/barrel-and-bark/SM_Racing_Sim_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_RetroArcade_01",
+        "path":  "/assets/barrel-and-bark/SM_RetroArcade_01.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Roof_01a",
+        "path":  "/assets/barrel-and-bark/SM_Roof_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Roof_01b",
+        "path":  "/assets/barrel-and-bark/SM_Roof_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Roof_Corner_01",
+        "path":  "/assets/barrel-and-bark/SM_Roof_Corner_01.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Roof_Holder_01",
+        "path":  "/assets/barrel-and-bark/SM_Roof_Holder_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Roof_Light_01",
+        "path":  "/assets/barrel-and-bark/SM_Roof_Light_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Roof_Light_02",
+        "path":  "/assets/barrel-and-bark/SM_Roof_Light_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Roof_Pipe_01",
+        "path":  "/assets/barrel-and-bark/SM_Roof_Pipe_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Roof_Triple_Pipe_01",
+        "path":  "/assets/barrel-and-bark/SM_Roof_Triple_Pipe_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Roof_Vent_01",
+        "path":  "/assets/barrel-and-bark/SM_Roof_Vent_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_SafetySign_01",
+        "path":  "/assets/barrel-and-bark/SM_SafetySign_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_SafetySign_02",
+        "path":  "/assets/barrel-and-bark/SM_SafetySign_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_ScreenHolder_01",
+        "path":  "/assets/barrel-and-bark/SM_ScreenHolder_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Seat_01",
+        "path":  "/assets/barrel-and-bark/SM_Seat_01.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_SectionWall_01",
+        "path":  "/assets/barrel-and-bark/SM_SectionWall_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Side_Displays_01a",
+        "path":  "/assets/barrel-and-bark/SM_Side_Displays_01a.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Side_Displays_02a",
+        "path":  "/assets/barrel-and-bark/SM_Side_Displays_02a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Single_DoorFrame_01",
+        "path":  "/assets/barrel-and-bark/SM_Single_DoorFrame_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_SodaCan_01",
+        "path":  "/assets/barrel-and-bark/SM_SodaCan_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_SodaFountain_01",
+        "path":  "/assets/barrel-and-bark/SM_SodaFountain_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Sofa_01",
+        "path":  "/assets/barrel-and-bark/SM_Sofa_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_SportArcade_01",
+        "path":  "/assets/barrel-and-bark/SM_SportArcade_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Stairs_Railing_Full_01",
+        "path":  "/assets/barrel-and-bark/SM_Stairs_Railing_Full_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Stairs_Railing_Half_01",
+        "path":  "/assets/barrel-and-bark/SM_Stairs_Railing_Half_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Stairs_Railing_UP_01",
+        "path":  "/assets/barrel-and-bark/SM_Stairs_Railing_UP_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Stears_3m_01",
+        "path":  "/assets/barrel-and-bark/SM_Stears_3m_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Table_01",
+        "path":  "/assets/barrel-and-bark/SM_Table_01.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Template_Map_Floor",
+        "path":  "/assets/barrel-and-bark/SM_Template_Map_Floor.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_thick_floor_3m_01",
+        "path":  "/assets/barrel-and-bark/SM_thick_floor_3m_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_thick_floor_Angle_3m_01",
+        "path":  "/assets/barrel-and-bark/SM_thick_floor_Angle_3m_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_TrashBin_01",
+        "path":  "/assets/barrel-and-bark/SM_TrashBin_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Walkway_01",
+        "path":  "/assets/barrel-and-bark/SM_Walkway_01.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Walkway_Bend_01",
+        "path":  "/assets/barrel-and-bark/SM_Walkway_Bend_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Walkway_Cross_01",
+        "path":  "/assets/barrel-and-bark/SM_Walkway_Cross_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Walkway_Half_01",
+        "path":  "/assets/barrel-and-bark/SM_Walkway_Half_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wall_2x6_01a",
+        "path":  "/assets/barrel-and-bark/SM_Wall_2x6_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Wall_2x6_01b",
+        "path":  "/assets/barrel-and-bark/SM_Wall_2x6_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wall_4x1_01a",
+        "path":  "/assets/barrel-and-bark/SM_Wall_4x1_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Wall_4x1_01b",
+        "path":  "/assets/barrel-and-bark/SM_Wall_4x1_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wall_4x4_01a",
+        "path":  "/assets/barrel-and-bark/SM_Wall_4x4_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Wall_4x4_01b",
+        "path":  "/assets/barrel-and-bark/SM_Wall_4x4_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wall_4x4_01c",
+        "path":  "/assets/barrel-and-bark/SM_Wall_4x4_01c.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wall_4x6_01a",
+        "path":  "/assets/barrel-and-bark/SM_Wall_4x6_01a.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Wall_4x6_01b",
+        "path":  "/assets/barrel-and-bark/SM_Wall_4x6_01b.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wall_4x6_01c",
+        "path":  "/assets/barrel-and-bark/SM_Wall_4x6_01c.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wall_Corner_2x6_01",
+        "path":  "/assets/barrel-and-bark/SM_Wall_Corner_2x6_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wall_DoorWay_4x4_01",
+        "path":  "/assets/barrel-and-bark/SM_Wall_DoorWay_4x4_01.glb",
+        "priority":  true
+    },
+    {
+        "name":  "SM_Wall_DoorWay_4x4_02",
+        "path":  "/assets/barrel-and-bark/SM_Wall_DoorWay_4x4_02.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_WallChain_01",
+        "path":  "/assets/barrel-and-bark/SM_WallChain_01.glb",
+        "priority":  false
+    },
+    {
+        "name":  "SM_Wheel_01",
+        "path":  "/assets/barrel-and-bark/SM_Wheel_01.glb",
+        "priority":  false
+    }
+]
