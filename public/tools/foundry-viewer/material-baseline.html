@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinwheel A7.7L Material Baseline</title>
+<style>
+body {
+    margin: 0;
+    background: #101722;
+    color: #eaf2ff;
+    font: 14px system-ui, sans-serif;
+}
+header, .controls, .report {
+    padding: 12px;
+    background: #1d2b3c;
+}
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+button {
+    padding: 10px;
+    background: #304963;
+    color: white;
+    border: 1px solid #66809a;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:focus-visible {
+    outline: 3px solid #8fd4ff;
+}
+canvas {
+    display: block;
+    width: 100%;
+    height: 65vh;
+    touch-action: none;
+}
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 240px;
+    overflow: auto;
+}
+</style>
+</head>
+<body>
+<header>
+<h2>Pinwheel A7.7L: Clean Material Baseline</h2>
+<p>Original GLB only. No experimental overlays.</p>
+</header>
+
+<div class="controls">
+<button id="both" type="button">Both Meshes</button>
+<button id="display" type="button">Display Only</button>
+<button id="structure" type="button">Structure Only</button>
+<button id="export" type="button">Export Report</button>
+<button id="reset" type="button">Reset Camera</button>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<div class="report">
+<strong id="status" role="status" aria-live="polite">
+Loading original poster...
+</strong>
+<pre id="details"></pre>
+</div>
+
+<script type="module" src="/material-baseline.js"></script>
+</body>
+</html>

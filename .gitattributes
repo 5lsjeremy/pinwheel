@@ -1,0 +1,4 @@
+*.glb filter=lfs diff=lfs merge=lfs -text
+public/assets/*.glb !filter !diff !merge
+public/assets/barrel-and-bark/*.glb !filter !diff !merge
+public/assets/foundry/arcade/Meshes/*.glb !filter !diff !merge
