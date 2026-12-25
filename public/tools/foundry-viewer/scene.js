@@ -40,7 +40,7 @@ lockBox.onchange = applyLock; applyLock();
 const DX = "/assets/dexsoft-bowling/", BB = "/assets/barrel-and-bark/", FD = "/assets/foundry/arcade/Meshes/";
 const LAYOUT = [];
 for (let i = 0; i < 4; i++) {
-  LAYOUT.push({ id: `Lane ${i + 1}`, path: DX + "SM_BowlingLane.glb", x: i * 2.006, z: 0, longAxis: "z", area: "Lanes" });
+  LAYOUT.push({ id: `Lane ${i + 1}`, path: DX + "SM_BowlingLane.glb", x: i * 2.006, z: -1.35, longAxis: "z", area: "Lanes" });
 }
 const LATE = [];
 LATE.push(
@@ -48,16 +48,18 @@ LATE.push(
   { id: "Cue stick", path: BB + "SM_CueStick_01.glb", x: -10.45, z: 9.6, scale: 0.65, longAxis: "z", drop: "Pool table", area: "Pool" }
 );
 for (let i = 0; i < 4; i++) {
-  LATE.push({ id: `Pins ${i + 1}`, path: DX + "SM_BowlingPins.glb", x: i * 2.006, z: -10.8, drop: true, area: "Lanes" });
-  LATE.push({ id: `Ball ${i + 1}`, path: DX + "SM_Ball.glb", x: i * 2.006, z: 10.5, drop: true, area: "Lanes" });
+  LATE.push({ id: `Pins ${i + 1}`, path: DX + "SM_BowlingPins.glb", x: i * 2.006, z: -12.15, rotY: -90, drop: true, area: "Lanes" });
+  LATE.push({ id: `Ball ${i + 1}`, path: DX + "SM_Ball.glb", x: Math.floor(i / 2) * 4.012 + 1.003 + (i % 2 ? 0.13 : -0.13), z: 11.6, drop: `Ball return ${Math.floor(i / 2) + 1}`, area: "Lanes" }); // P2G2-LAYOUT-2
+  LAYOUT.push({ id: `Pinsetter ${i + 1}`, path: DX + "SM_PinMachine1.glb", x: i * 2.006, z: -13.95, longAxis: "x", area: "Lanes" });
+  if (i % 2 === 0) LAYOUT.push({ id: `Ball return ${i / 2 + 1}`, path: DX + "SM_BowlMachine.glb", x: i * 2.006 + 1.003, z: 11.2, rotY: 180, longAxis: "z", area: "Lanes" });
 }
 LAYOUT.push(
-  { id: "Bowling sign", path: DX + "SM_BowlingSign1.glb", x: 3, z: -13.5, y: 3.0, longAxis: "x", rotY: 180, area: "Lanes" },
-  { id: "Front desk", path: DX + "SM_Reception.glb", x: -10, z: -9, area: "Front desk" },
-  { id: "Bar", path: DX + "SM_Bar.glb", x: -10, z: 1, area: "Bar" },
+  { id: "Bowling sign", path: DX + "SM_BowlingSign1.glb", x: 3, z: -14.6, y: 3.0, longAxis: "x", rotY: 180, area: "Lanes" },
+  { id: "Front desk", path: DX + "SM_Reception.glb", x: -10, z: -9, rotY: 90, area: "Front desk" },
+  { id: "Bar", path: DX + "SM_Bar.glb", x: -15.12, z: 1, rotY: 90, area: "Bar" },
   { id: "Pool table", path: BB + "SM_Pool_Table_01.glb", x: -10, z: 10, longAxis: "z", area: "Pool" },
   { id: "Pool lamp", path: BB + "SM_PoolBall_Light_01.glb", x: -10, z: 10, y: 1.8, longAxis: "z", area: "Pool" },
-  { id: "Pool rack", path: BB + "SM_PoolBall_Rack_01.glb", x: -13, z: 10, area: "Pool" },
+  { id: "Pool rack", path: BB + "SM_PoolBall_Rack_01.glb", x: -16.86, z: 10, area: "Pool" },
   { id: "B&B claw", path: BB + "SM_Claw_Machine_01.glb", x: 12, z: -6, area: "Arcade" },
   { id: "Foundry claw x1.2", path: FD + "ClawMachine1.glb", x: 13.6, z: -6, scale: 1.2, area: "Arcade" },
   { id: "Arcade 1", path: BB + "SM_GameArcade_01a.glb", x: 12, z: -2.5, area: "Arcade" },
@@ -167,3 +169,593 @@ scene.onPointerObservable.add(pi => {
 
 engine.runRenderLoop(() => scene.render());
 window.addEventListener("resize", () => engine.resize());
+
+// P2G2-SHELL-V1: floor + wall style switcher (sandbox only)
+const SHELL = { minX: -17, maxX: 20, minZ: -15, maxZ: 17, door: { side: "minX", at: -9, gap: 2.5 } };
+const SHELL_STYLES = {
+  "B&B wood + 4x6 walls": { floor: BB + "SM_floor_01a.glb", wall: BB + "SM_Wall_4x6_01a.glb" },
+  "B&B wood 01b + 4x4 walls": { floor: BB + "SM_floor_01b.glb", wall: BB + "SM_Wall_4x4_01b.glb" },
+  "DEXSOFT blocks + planks": { floor: DX + "SM_FloorBlock.glb", wall: DX + "SM_WallPlanks.glb" },
+  "Foundry floor + walls": { floor: FD + "Floor.glb", wall: FD + "Wall_large.glb" },
+  "None (plain grey)": null
+};
+ground.position.y = -0.02;
+const shellCache = {};
+let shellRoot = null, shellToken = 0, wallsOn = true;
+const loadT = p => (shellCache[p] ??= BABYLON.SceneLoader.LoadAssetContainerAsync("", p, scene).catch(() => null));
+function spawn(c, parent, rotY, s) {
+  const h = new BABYLON.TransformNode("shellPiece", scene);
+  h.parent = parent;
+  for (const r of c.instantiateModelsToScene(n => n, false).rootNodes) r.parent = h;
+  h.rotation.y = rotY; h.scaling.setAll(s);
+  for (const m of h.getChildMeshes(false)) m.isPickable = false;
+  return h;
+}
+function moveTo(h, cx, cz, y, useTop) {
+  const b = hierarchyBounds(h);
+  h.position.x += cx - (b.min.x + b.max.x) / 2;
+  h.position.z += cz - (b.min.z + b.max.z) / 2;
+  h.position.y += y - (useTop ? b.max.y : b.min.y);
+}
+async function buildShell(name) {
+  const tok = ++shellToken;
+  if (typeof p2g2Navigation !== "undefined") {
+    p2g2Navigation.clear();
+  }
+  if (shellRoot) { shellRoot.dispose(); shellRoot = null; }
+  const st = SHELL_STYLES[name];
+  ground.isVisible = true;
+  if (!st) return;
+  const [fc, wc] = await Promise.all([loadT(st.floor), loadT(st.wall)]);
+  if (tok !== shellToken) return;
+  shellRoot = new BABYLON.TransformNode("shell", scene);
+  const W = SHELL.maxX - SHELL.minX, D = SHELL.maxZ - SHELL.minZ;
+  if (fc) {
+    const p = spawn(fc, shellRoot, 0, 1); const b = hierarchyBounds(p); p.dispose();
+    const w = b.max.x - b.min.x, d = b.max.z - b.min.z;
+    if (w > 0.05 && d > 0.05) {
+      const s = Math.max(1, Math.sqrt((W / w) * (D / d) / 900));
+      const nx = Math.ceil(W / (w * s)), nz = Math.ceil(D / (d * s));
+      for (let ix = 0; ix < nx; ix++) for (let iz = 0; iz < nz; iz++)
+        moveTo(spawn(fc, shellRoot, 0, s), SHELL.minX + (ix + 0.5) * w * s, SHELL.minZ + (iz + 0.5) * d * s, -0.005, true);
+      ground.isVisible = false;
+      console.log(`Floor ${name}: tile ${w.toFixed(2)} x ${d.toFixed(2)} m, scale ${s.toFixed(2)}, ${nx * nz} tiles`);
+    }
+  } else warnings.push(`Missing floor: ${st.floor}`);
+  if (wc) {
+    const p = spawn(wc, shellRoot, 0, 1); const b = hierarchyBounds(p); p.dispose();
+    const w = b.max.x - b.min.x, d = b.max.z - b.min.z, L = Math.max(w, d), longIsX = w >= d;
+    const sides = [
+      { k: "minZ", fixed: SHELL.minZ, from: SHELL.minX, len: W, alongX: true,  flip: 0 },
+      { k: "maxZ", fixed: SHELL.maxZ, from: SHELL.minX, len: W, alongX: true,  flip: Math.PI },
+      { k: "minX", fixed: SHELL.minX, from: SHELL.minZ, len: D, alongX: false, flip: 0 },
+      { k: "maxX", fixed: SHELL.maxX, from: SHELL.minZ, len: D, alongX: false, flip: Math.PI }
+    ];
+    const walls = new BABYLON.TransformNode("walls", scene); walls.parent = shellRoot;
+    for (const sd of sides) {
+      const n = Math.ceil(sd.len / L), rot = (sd.alongX === longIsX ? 0 : Math.PI / 2) + sd.flip;
+      for (let i = 0; i < n; i++) {
+        const along = sd.from + (i + 0.5) * L;
+        if (SHELL.door.side === sd.k && Math.abs(along - SHELL.door.at) < SHELL.door.gap) continue;
+        const h = spawn(wc, walls, rot, 1);
+        sd.alongX ? moveTo(h, along, sd.fixed, 0, false) : moveTo(h, sd.fixed, along, 0, false);
+      }
+    }
+    walls.setEnabled(wallsOn);
+    console.log(`Walls ${name}: piece ${L.toFixed(2)} m long, ${(b.max.y - b.min.y).toFixed(2)} m tall`);
+  } else warnings.push(`Missing wall: ${st.wall}`);
+}
+{
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;top:10px;right:10px;z-index:10;background:#0008;color:#fff;padding:6px 8px;border-radius:6px;font:13px sans-serif";
+  const sel = document.createElement("select");
+  for (const k of Object.keys(SHELL_STYLES)) sel.add(new Option(k, k));
+  sel.onchange = () => buildShell(sel.value);
+  const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = true;
+  cb.onchange = () => { wallsOn = cb.checked; shellRoot?.getChildren().find(n => n.name === "walls")?.setEnabled(wallsOn); };
+  const lb = document.createElement("label"); lb.append(cb, " Walls"); lb.style.marginLeft = "8px";
+  box.append("Shell: ", sel, lb); document.body.appendChild(box);
+  buildShell(sel.value);
+}
+
+// P2G2-ARRANGE-V1: click an object, then  R = turn +90, Shift+R = turn -90, W = push against nearest outer wall, P = print
+const arr = { sel: null, turn: {} };
+const arrBox = document.createElement("div");
+arrBox.style.cssText = "position:fixed;bottom:10px;right:10px;z-index:10;background:#000a;color:#fff;padding:6px 10px;border-radius:6px;font:13px monospace;max-width:520px;white-space:pre";
+arrBox.textContent = "Arrange: click object, R / Shift+R turn 90, W snap to wall, P print all";
+document.body.appendChild(arrBox);
+scene.onPointerObservable.add(pi => {
+  if (pi.type !== BABYLON.PointerEventTypes.POINTERPICK) return;
+  const o = pi.pickInfo?.pickedMesh?.metadata?.owner;
+  if (o?.metadata?.placed) { arr.sel = o; arrShow(o); }
+});
+function arrInfo(o) {
+  const b = hierarchyBounds(o), id = o.metadata.id;
+  return { id, x: +((b.min.x + b.max.x) / 2).toFixed(2), z: +((b.min.z + b.max.z) / 2).toFixed(2), turn: arr.turn[id] || 0 };
+}
+function arrShow(o) { const i = arrInfo(o); arrBox.textContent = `${i.id}: x ${i.x}  z ${i.z}  turn ${i.turn >= 0 ? "+" : ""}${i.turn}\nR turn, N forward +1, Shift+N up +0.5, W wall, P print`; }
+function arrShift(o, dx, dz) { o.position.x += dx; o.position.z += dz; }
+window.addEventListener("keydown", ev => {
+  if (ev.target && /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) return;
+  const k = ev.key.toLowerCase(), o = arr.sel;
+  if (k === "p") { ev.preventDefault(); p2g2Navigation.printPlacement(); return; }
+  if (!o) return;
+  if (k === "r") {
+    const b0 = hierarchyBounds(o), cx = (b0.min.x + b0.max.x) / 2, cz = (b0.min.z + b0.max.z) / 2;
+    const d = ev.shiftKey ? -90 : 90;
+    if (/^Ball return [12]$/.test(o.metadata?.id)) {
+      p2g2Navigation.rotateWithBalls(o, d * Math.PI / 180);
+    } else {
+      o.rotation.y += d * Math.PI / 180;
+    }
+    arr.turn[o.metadata.id] = (((arr.turn[o.metadata.id] || 0) + d + 540) % 360) - 180;
+    const b = hierarchyBounds(o);
+    if (!/^Ball return [12]$/.test(o.metadata?.id)) arrShift(o, cx - (b.min.x + b.max.x) / 2, cz - (b.min.z + b.max.z) / 2);
+    arrShow(o);
+  } else if (k === "w" && typeof SHELL !== "undefined") {
+    const b = hierarchyBounds(o), gap = 0.05;
+    const opts = [
+      { d: b.min.x - SHELL.minX, dx: SHELL.minX + gap - b.min.x, dz: 0 },
+      { d: SHELL.maxX - b.max.x, dx: SHELL.maxX - gap - b.max.x, dz: 0 },
+      { d: b.min.z - SHELL.minZ, dx: 0, dz: SHELL.minZ + gap - b.min.z },
+      { d: SHELL.maxZ - b.max.z, dx: 0, dz: SHELL.maxZ - gap - b.max.z }
+    ].sort((a, c) => a.d - c.d)[0];
+    p2g2Navigation.moveWithBalls(o, opts.dx, 0, opts.dz); arrShow(o);
+  }
+});
+
+// P2G2-CORRECTION-V2
+// Scene presentation controls and reversible wall transparency.
+
+const p2g2Navigation = (() => {
+  const states = new Map();
+  const fadeMs = 150;
+  const fadeOpacity = 0.15;
+
+  function editable(t) {
+    return !!t && (
+      /INPUT|SELECT|TEXTAREA/.test(t.tagName) ||
+      t.isContentEditable
+    );
+  }
+
+  function returnNumber(id) {
+    const m = /^Ball return ([12])$/.exec(id || "");
+    return m ? Number(m[1]) : 0;
+  }
+
+  function attachedBalls(root) {
+    const n = returnNumber(root.metadata?.id);
+    if (!n) return [];
+    const ids = n === 1 ? ["Ball 1", "Ball 2"] :
+                          ["Ball 3", "Ball 4"];
+    return placed.filter(p => ids.includes(p.metadata?.id));
+  }
+
+  function moveWithBalls(root, dx, dy, dz) {
+    root.position.x += dx;
+    root.position.y += dy;
+    root.position.z += dz;
+
+    for (const ball of attachedBalls(root)) {
+      ball.position.x += dx;
+      ball.position.y += dy;
+      ball.position.z += dz;
+      ball.metadata.moved = true;
+    }
+    root.metadata.moved = true;
+  }
+
+  function rotateWithBalls(root, radians) {
+    const balls = attachedBalls(root);
+    const before = hierarchyBounds(root);
+    const cx = (before.min.x + before.max.x) / 2;
+    const cz = (before.min.z + before.max.z) / 2;
+
+    root.rotation.y += radians;
+
+    const after = hierarchyBounds(root);
+    root.position.x += cx - (after.min.x + after.max.x) / 2;
+    root.position.z += cz - (after.min.z + after.max.z) / 2;
+
+    const c = Math.cos(radians);
+    const s = Math.sin(radians);
+
+    for (const ball of balls) {
+      const bounds = hierarchyBounds(ball);
+      const bx = (bounds.min.x + bounds.max.x) / 2;
+      const bz = (bounds.min.z + bounds.max.z) / 2;
+      const x = bx - cx;
+      const z = bz - cz;
+      const tx = cx + x * c + z * s;
+      const tz = cz - x * s + z * c;
+
+      ball.position.x += tx - bx;
+      ball.position.z += tz - bz;
+      ball.rotation.y += radians;
+      ball.metadata.moved = true;
+    }
+
+    root.metadata.moved = true;
+  }
+
+  window.addEventListener("keydown", ev => {
+    if (ev.key.toLowerCase() !== "n") return;
+    if (editable(ev.target) || ev.repeat || ev.metaKey || ev.ctrlKey) return;
+
+    const o = arr.sel;
+    if (!o || o.isDisposed()) return;
+
+    ev.preventDefault();
+
+    if (ev.shiftKey) {
+      moveWithBalls(o, 0, 0.5, 0);
+    } else {
+      const amount = ev.altKey ? 0.5 : 1;
+      const a = o.rotation.y;
+      moveWithBalls(
+        o,
+        Math.sin(a) * amount,
+        0,
+        Math.cos(a) * amount
+      );
+    }
+
+    arrShow(o);
+  });
+
+  function wallMeshes() {
+    if (!wallsOn || !shellRoot || shellRoot.isDisposed()) return [];
+    const root = shellRoot.getChildren()
+      .find(n => n.name === "walls");
+    if (!root || !root.isEnabled()) return [];
+
+    return root.getChildMeshes(false).filter(m =>
+      !m.isDisposed() &&
+      m.isEnabled() &&
+      m.isVisible &&
+      m.getTotalVertices() > 0
+    );
+  }
+
+  function restore(mesh, state) {
+    if (!mesh.isDisposed()) mesh.material = state.original;
+    if (state.faded && typeof state.faded.dispose === "function") {
+      state.faded.dispose();
+    }
+  }
+
+  function clear() {
+    for (const [mesh, state] of states) restore(mesh, state);
+    states.clear();
+  }
+
+  function update() {
+    const meshes = wallMeshes();
+    const active = new Set(meshes);
+
+    for (const [mesh, state] of states) {
+      if (!active.has(mesh)) {
+        restore(mesh, state);
+        states.delete(mesh);
+      }
+    }
+
+    if (!meshes.length) return;
+
+    const origin = camera.position.clone();
+    const direction = camera.target.subtract(origin);
+    const distance = direction.length();
+
+    if (distance < 0.001) {
+      clear();
+      return;
+    }
+
+    const ray = new BABYLON.Ray(
+      origin,
+      direction.normalize(),
+      distance
+    );
+
+    const dt = Math.min(engine.getDeltaTime(), 100);
+    const factor = Math.min(1, dt / fadeMs);
+
+    for (const mesh of meshes) {
+      const hit = ray.intersectsMesh(mesh, false);
+      const blocked = !!hit && hit.hit &&
+        hit.distance >= 0 &&
+        hit.distance < distance - 0.01;
+
+      let state = states.get(mesh);
+
+      if (blocked && !state) {
+        const original = mesh.material;
+        if (!original) continue;
+
+        const faded = original.clone(
+          original.name + "_p2g2_v2_" + mesh.uniqueId
+        );
+        if (!faded) continue;
+
+        faded.alpha = 1;
+        faded.transparencyMode =
+          BABYLON.Material.MATERIAL_ALPHABLEND;
+
+        mesh.material = faded;
+        state = { original, faded, opacity: 1 };
+        states.set(mesh, state);
+      }
+
+      if (!state) continue;
+
+      const target = blocked ? fadeOpacity : 1;
+      state.opacity += (target - state.opacity) * factor;
+      state.faded.alpha = state.opacity;
+
+      if (!blocked && Math.abs(state.opacity - 1) < 0.01) {
+        restore(mesh, state);
+        states.delete(mesh);
+      }
+    }
+  }
+
+  function printPlacement() {
+    const rows = placed.filter(r => r.metadata?.moved ||
+      r.metadata?.path).map(r => {
+      const b = hierarchyBounds(r);
+      const cx = (b.min.x + b.max.x) / 2;
+      const cz = (b.min.z + b.max.z) / 2;
+      return {
+        id: r.metadata.id,
+        x: +cx.toFixed(3),
+        y: +b.min.y.toFixed(3),
+        z: +cz.toFixed(3),
+        rotationY: +(r.rotation.y * 180 / Math.PI).toFixed(2),
+        variant: r.metadata.path?.split("/").pop() || null
+      };
+    });
+    console.log("P2G2 PLACEMENT V2", rows);
+    arrBox.textContent =
+      "P2G2 placement printed to console (F12): " + rows.length;
+  }
+
+  function reportBowlingBounds() {
+    const ids = [
+      "Ball return 1", "Ball return 2",
+      "Ball 1", "Ball 2", "Ball 3", "Ball 4"
+    ];
+
+    const rows = ids.map(id => {
+      const r = placed.find(p => p.metadata?.id === id);
+      if (!r) return { id, missing: true };
+      const b = hierarchyBounds(r);
+      return {
+        id,
+        minY: +b.min.y.toFixed(3),
+        maxY: +b.max.y.toFixed(3),
+        centerX: +((b.min.x + b.max.x) / 2).toFixed(3),
+        centerZ: +((b.min.z + b.max.z) / 2).toFixed(3)
+      };
+    });
+    console.table(rows);
+  }
+
+  window.addEventListener("keydown", ev => {
+    if (editable(ev.target) || ev.repeat) return;
+    if (ev.key.toLowerCase() === "b" && ev.ctrlKey) {
+      ev.preventDefault();
+      reportBowlingBounds();
+    }
+  });
+
+  scene.onBeforeRenderObservable.add(update);
+
+  return {
+    clear,
+    moveWithBalls,
+    rotateWithBalls,
+    printPlacement,
+    reportBowlingBounds
+  };
+})();
+
+// P2G2-OBJECT-SNAP-V5
+// Explicit selected-face / target-face vertical alignment.
+// Only clicked selection moves; dependencies follow the final delta.
+const p2g2Snap = (() => {
+  const maxMove = 5;
+  const samplePoints = b => {
+    const x=(b.min.x+b.max.x)/2, z=(b.min.z+b.max.z)/2;
+    const dx=(b.max.x-b.min.x)*0.25, dz=(b.max.z-b.min.z)*0.25;
+    return [[x,z],[x-dx,z],[x+dx,z],[x,z-dz],[x,z+dz],[x-dx,z-dz],[x+dx,z-dz],[x-dx,z+dz],[x+dx,z+dz]];
+  };
+  // P2G2-FACE-BOUNDS-V51
+  // Face heights are world-space bounds. Sample points establish horizontal overlap only.
+  // P2G2-SNAP-RAY-V53
+  // Bottom-to-top uses downward rays from above eligible target geometry.
+  // All other face combinations retain V5.1 world-space bounds behavior.
+  function measure(owner, points, targetFace, selectedFace) {
+    const b = hierarchyBounds(owner);
+    if (![b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z].every(Number.isFinite)) return null;
+    const meshes = owner.getChildMeshes(false).filter(m =>
+      !m.isDisposed() && m.isEnabled() && m.isVisible &&
+      m.getTotalVertices() > 0 && m.metadata?.owner === owner
+    );
+    if (!meshes.length) return null;
+    const epsilon = 0.0001;
+    const covered = points.filter(([x,z]) =>
+      x >= b.min.x-epsilon && x <= b.max.x+epsilon &&
+      z >= b.min.z-epsilon && z <= b.max.z+epsilon
+    );
+    if (covered.length < 2) return null;
+    if (selectedFace === 'bottom' && targetFace === 'top') {
+      const hits = [];
+      const originY = b.max.y + 1;
+      const length = b.max.y - b.min.y + 2;
+      for (const [x,z] of covered) {
+        const ray = new BABYLON.Ray(new BABYLON.Vector3(x,originY,z),new BABYLON.Vector3(0,-1,0),length);
+        const local = [];
+        for (const mesh of meshes) {
+          const hit = ray.intersectsMesh(mesh,false);
+          if (hit?.hit && hit.pickedPoint && Number.isFinite(hit.pickedPoint.y)) {
+            local.push({mesh,y:hit.pickedPoint.y});
+          }
+        }
+        if (local.length) {
+          local.sort((a,b)=>b.y-a.y);
+          hits.push(local[0]);
+        }
+      }
+      if (hits.length < 2) return null;
+      hits.sort((a,b)=>b.y-a.y);
+      return {owner,mesh:hits[0].mesh,y:hits[0].y,samples:hits.length};
+    }
+    const y = targetFace === 'top' ? b.max.y : b.min.y;
+    return {owner,mesh:meshes[0],y,samples:covered.length};
+  }
+  function snap(selected, selectedFace, targetFace, explicitOwner=null) {
+    if (!selected || selected.isDisposed()) return false;
+    if (!['top','bottom'].includes(selectedFace) || !['top','bottom'].includes(targetFace)) return false;
+    const b=hierarchyBounds(selected);
+    const contact=selectedFace==='bottom'?b.min.y:b.max.y;
+    const points=samplePoints(b), options=[];
+    const selectedId=selected.metadata?.id || '';
+    const returnMatch=/^Ball return ([12])$/.exec(selectedId);
+    const excluded=returnMatch ? (returnMatch[1]==='1'?['Ball 1','Ball 2']:['Ball 3','Ball 4']) : [];
+    for (const owner of (explicitOwner?[explicitOwner]:placed)) {
+      if (!owner || owner===selected || owner.isDisposed() || !owner.isEnabled() || owner.metadata?.placed!==true) continue;
+      if (excluded.includes(owner.metadata?.id)) continue;
+      const hit=measure(owner,points,targetFace,selectedFace);
+      if (!hit) continue;
+      const delta=hit.y-contact;
+      if (Math.abs(delta)<=maxMove) options.push({...hit,delta});
+    }
+    options.sort((a,b)=>Math.abs(a.delta)-Math.abs(b.delta)||b.samples-a.samples);
+    if (!options.length) {
+      console.warn('P2G2 SNAP V5: no independent object support',{selected:selectedId,selectedFace,targetFace});
+      return false;
+    }
+    if (!explicitOwner && options.length>1) {
+      const contenders=options.filter(o=>Math.abs(Math.abs(o.delta)-Math.abs(options[0].delta))<0.15);
+      if (contenders.length>1) {
+        const y=contenders[0].y;
+        if (!contenders.every(o=>Math.abs(o.y-y)<=0.01)) {
+          console.warn('P2G2 SNAP V5: conflicting support heights',contenders.map(o=>({id:o.owner.metadata?.id,surfaceY:o.y,deltaY:o.delta})));
+          return false;
+        }
+        console.log('P2G2 SNAP V5: coplanar supports',contenders.map(o=>({id:o.owner.metadata?.id,surfaceY:+o.y.toFixed(4)})));
+      }
+    }
+    const best=options[0];
+    // P2G2-CONTACT-VERIFY-V52: instrument the existing snap without changing its movement.
+    const beforeBounds = hierarchyBounds(selected);
+    const beforeFaceY = selectedFace === 'bottom' ? beforeBounds.min.y : beforeBounds.max.y;
+    const targetFaceY = best.y;
+    const requestedDeltaY = best.delta;
+    if (Math.abs(best.delta)>0.005) p2g2Navigation.moveWithBalls(selected,0,best.delta,0);
+    const afterBounds = hierarchyBounds(selected);
+    const afterFaceY = selectedFace === 'bottom' ? afterBounds.min.y : afterBounds.max.y;
+    const residual = afterFaceY - targetFaceY;
+    console.log('P2G2 CONTACT V5.2', {
+      selected: selected.metadata?.id,
+      target: best.owner.metadata?.id,
+      selectedFace, targetFace,
+      selectedFaceBeforeY: +beforeFaceY.toFixed(6),
+      targetFaceY: +targetFaceY.toFixed(6),
+      requestedDeltaY: +requestedDeltaY.toFixed(6),
+      selectedFaceAfterY: +afterFaceY.toFixed(6),
+      residualY: +residual.toFixed(6),
+      withinTolerance: Math.abs(residual) <= 0.005,
+      beforeBoundsY: [+beforeBounds.min.y.toFixed(6), +beforeBounds.max.y.toFixed(6)],
+      afterBoundsY: [+afterBounds.min.y.toFixed(6), +afterBounds.max.y.toFixed(6)]
+    });
+    console.log('P2G2 OBJECT SNAP V5',{selected:selectedId,selectedFace,targetFace,target:best.owner.metadata?.id,mesh:best.mesh.name,surfaceY:+best.y.toFixed(4),deltaY:+best.delta.toFixed(4),samples:best.samples});
+    return true;
+  }
+  function alignReturnBalls() {
+    let count=0;
+    for (const n of [1,2]) {
+      const owner=placed.find(r=>r.metadata?.id==='Ball return '+n);
+      if (!owner) continue;
+      for (const id of (n===1?['Ball 1','Ball 2']:['Ball 3','Ball 4'])) {
+        const ball=placed.find(r=>r.metadata?.id===id);
+        if (ball && snap(ball,'bottom','top',owner)) count++;
+      }
+    }
+    console.log('P2G2 ball alignment',count,'/4');
+    return count;
+  }
+  window.addEventListener('keydown',ev=>{
+    if (ev.repeat || ev.ctrlKey || ev.metaKey || /INPUT|SELECT|TEXTAREA/.test(ev.target?.tagName||'') || ev.target?.isContentEditable) return;
+    if (ev.key.toLowerCase()==='t' && arr.sel) {
+      ev.preventDefault();
+      const selectedFace=ev.shiftKey?'top':'bottom';
+      const targetFace=ev.altKey?(ev.shiftKey?'top':'bottom'):(ev.shiftKey?'bottom':'top');
+      if (snap(arr.sel,selectedFace,targetFace)) arrShow(arr.sel);
+    } else if (ev.key.toLowerCase()==='b' && ev.shiftKey && !ev.altKey) {
+      ev.preventDefault(); alignReturnBalls();
+    }
+  });
+  return {snap,alignReturnBalls};
+})();
+
+// P2G2-VARIANTS-V1: select an object, Up / Down cycles through its variant group. Add groups here.
+const VARIANTS = {
+  "Pinsetter logo": ["SM_PinMachineScreen1", "SM_PinMachineScreen1_1", "SM_PinMachineScreen1_2", "SM_PinMachineScreen1_3", "SM_PinMachineScreen1_4", "SM_PinMachineScreen1_5", "SM_PinMachineScreen1_6"].map(n => DX + n + ".glb"),
+  "Ball": ["SM_Ball", "SM_Ball_1", "SM_Ball_001", "SM_Ball_001_1", "SM_Ball_002", "SM_Ball_002_1", "SM_Ball_003", "SM_Ball_003_1", "SM_Ball_004", "SM_Ball_004_1", "SM_Ball_005", "SM_Ball_005_1"].map(n => DX + n + ".glb"),
+  "Pins": ["SM_BowlingPins", "SM_BowlingPins_002", "SM_BowlingPins_003", "SM_BowlingPins_004"].map(n => DX + n + ".glb"),
+  "Bowling sign": ["SM_BowlingSign1", "SM_BowlingSignOut"].map(n => DX + n + ".glb"),
+  "Bar chair": ["SM_BarChairBlue1", "SM_BarChairOrange1"].map(n => DX + n + ".glb"),
+  "Shoes": ["SM_BowlingShoesA1", "SM_BowlingShoesB1", "SM_BowlingShoesC1"].map(n => DX + n + ".glb"),
+  "Tablet": ["SM_BowlingTablets1", "SM_BowlingTablets_001", "SM_BowlingTablets_002"].map(n => DX + n + ".glb"),
+  "Lounge furniture": ["SM_BlueFurniture", "SM_BlueFurniture_001", "SM_OrangeFurniture", "SM_OrangeFurniture_001"].map(n => DX + n + ".glb")
+};
+camera.keysUp = []; camera.keysDown = [];   // Up/Down now cycle variants; Left/Right still orbit
+const groupOf = p => Object.entries(VARIANTS).find(([, list]) => list.includes(p));
+
+// Swap a placed object's model, keeping its footprint centre, base height and turn
+async function swapModel(old, path) {
+  const b = hierarchyBounds(old), cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2, by = b.min.y;
+  let c; try { c = await BABYLON.SceneLoader.LoadAssetContainerAsync("", path, scene); } catch { arrBox.textContent = "Missing: " + path; return old; }
+  c.addAllToScene();
+  const r = new BABYLON.TransformNode(old.metadata.id, scene);
+  for (const n of c.rootNodes) n.parent = r;
+  r.scaling.copyFrom(old.scaling); r.rotation.y = old.rotation.y;
+  const nb = hierarchyBounds(r);
+  r.position.x += cx - (nb.min.x + nb.max.x) / 2; r.position.z += cz - (nb.min.z + nb.max.z) / 2; r.position.y += by - nb.min.y;
+  r.metadata = { ...old.metadata, path, moved: true };
+  for (const m of r.getChildMeshes(false)) m.metadata = { ...(m.metadata || {}), owner: r };
+  const i = placed.indexOf(old); if (i >= 0) placed[i] = r; else placed.push(r);
+  old.dispose();
+  return r;
+}
+window.addEventListener("keydown", async ev => {
+  if (ev.key !== "ArrowUp" && ev.key !== "ArrowDown") return;
+  if (ev.target && /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) return;
+  const o = arr.sel; if (!o) return;
+  const path = o.metadata.path || [...LAYOUT, ...LATE].find(e => e.id === o.metadata.id)?.path;
+  const g = path && groupOf(path);
+  if (!g) { arrBox.textContent = `${o.metadata.id}: no variants`; return; }
+  ev.preventDefault();
+  const [name, list] = g, n = list.length;
+  const next = list[(list.indexOf(path) + (ev.key === "ArrowUp" ? 1 : n - 1)) % n];
+  arr.sel = await swapModel(o, next);
+  arrShow(arr.sel);
+  arrBox.textContent += `\n${name} ${list.indexOf(next) + 1}/${n}: ${next.split("/").pop()}`;
+});
+// Pinsetter logo panels: hung on the bowler side of each pinsetter, centred on its height
+(async () => {
+  const want = [1, 2, 3, 4].map(i => `Pinsetter ${i}`);
+  for (let k = 0; k < 300 && !want.every(id => placed.some(r => r.metadata?.id === id)); k++) await new Promise(r => setTimeout(r, 100));
+  for (const [i, id] of want.entries()) {
+    const ps = placed.find(r => r.metadata?.id === id); if (!ps) { warnings.push(`No ${id} for logo`); continue; }
+    const pb = hierarchyBounds(ps);
+    const logo = await place({ id: `Logo ${i + 1}`, path: VARIANTS["Pinsetter logo"][0], x: (pb.min.x + pb.max.x) / 2, z: pb.max.z, longAxis: "x", area: "Lanes" });
+    if (!logo) continue;
+    const lb = hierarchyBounds(logo);
+    logo.position.z += pb.max.z + 0.01 - lb.min.z;
+    logo.position.y += (pb.min.y + pb.max.y) / 2 - (lb.min.y + lb.max.y) / 2;
+    logo.metadata.path = VARIANTS["Pinsetter logo"][0];
+  }
+})();
