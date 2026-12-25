@@ -403,7 +403,7 @@ window.addEventListener("resize", () => engine.resize());
 const packSelect = document.getElementById("packSelect");
 const storageStatus = document.getElementById("storageStatus");
 let activePack = "foundry";
-const catalogUrls = {foundry:"/catalog.json", "barrel-and-bark":"/barrel-and-bark-catalog.json"};
+const catalogUrls = {foundry:"/catalog.json", "barrel-and-bark":"/barrel-and-bark-catalog.json", "dexsoft-bowling":"/dexsoft-bowling-catalog.json"};
 const storageKey = () => "pinwheel.a76b.reviews." + activePack;
 function storageWarning(message) { storageStatus.textContent = message; storageStatus.style.color = "#ffb878"; }
 function persistReviews() {
