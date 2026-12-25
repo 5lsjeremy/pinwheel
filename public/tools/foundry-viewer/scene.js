@@ -744,6 +744,615 @@ window.addEventListener("keydown", async ev => {
   arrShow(arr.sel);
   arrBox.textContent += `\n${name} ${list.indexOf(next) + 1}/${n}: ${next.split("/").pop()}`;
 });
+// P2G2-BALL-ROUTES-V56
+// Presentation-only ball retrieval, queue, and storage controller.
+
+const p2g2BallSlots = (() => {
+  const racks = new Map();
+  const transitions = new Map();
+  const busy = new Set();
+
+  const SLOT_COUNT = 12;
+  const ROLL_RADIUS = 0.10;
+  const RETRIEVAL_MS = 1800;
+  const TRANSFER_MS = 1000;
+
+  const clock = () => performance.now();
+
+  const find = id => placed.find(r =>
+    !r.isDisposed() && r.metadata?.id === id
+  );
+
+  const ballIds = n => n === 1
+    ? ["Ball 1", "Ball 2"]
+    : ["Ball 3", "Ball 4"];
+
+  function worldPoint(node) {
+    node.computeWorldMatrix(true);
+    return node.getAbsolutePosition().clone();
+  }
+
+  function localPoint(root, world) {
+    root.computeWorldMatrix(true);
+
+    return BABYLON.Vector3.TransformCoordinates(
+      world,
+      root.getWorldMatrix().clone().invert()
+    );
+  }
+
+  function toWorld(root, local) {
+    root.computeWorldMatrix(true);
+
+    return BABYLON.Vector3.TransformCoordinates(
+      local,
+      root.getWorldMatrix()
+    );
+  }
+
+  function setup(n) {
+    const root = find("Ball return " + n);
+    if (!root) return null;
+
+    const existing = racks.get(n);
+
+    if (existing && existing.root === root &&
+        !root.isDisposed()) {
+      return existing;
+    }
+
+    if (existing) {
+      for (const slot of existing.slots) {
+        if (!slot.isDisposed()) slot.dispose();
+      }
+    }
+
+    const balls = ballIds(n).map(find).filter(Boolean);
+    if (balls.length < 2) return null;
+
+    const a = localPoint(root, worldPoint(balls[0]));
+    const b = localPoint(root, worldPoint(balls[1]));
+
+    const center = a.add(b).scale(0.5);
+    const difference = b.subtract(a);
+
+    const width = Math.max(0.22, difference.length());
+
+    const side = difference.length() > 0.001
+      ? difference.normalize()
+      : new BABYLON.Vector3(1, 0, 0);
+
+    // The two existing ball positions establish the lateral axis.
+    const forward = new BABYLON.Vector3(
+      -side.z, 0, side.x
+    );
+
+    // Choose the longitudinal direction pointing toward the
+    // housing/root origin, rather than assuming world +Z or -Z.
+    const towardHousing = center.scale(-1);
+
+    if (BABYLON.Vector3.Dot(
+      forward,
+      towardHousing
+    ) < 0) {
+      forward.scaleInPlace(-1);
+    }
+
+    const slots = [];
+
+    // Upper slots 1-3 are left, 4-6 are right.
+    // Within each side, numbering runs housing -> player end.
+    for (let row = 0; row < 2; row++) {
+      for (let i = 0; i < 6; i++) {
+        const sideIndex = i < 3 ? 0 : 1;
+        const depthIndex = i % 3;
+
+        const lateral = sideIndex === 0
+          ? -width * 0.5
+          : width * 0.5;
+
+        const depth = -0.15 - depthIndex * 0.24;
+
+        const slot = new BABYLON.TransformNode(
+          "Ball return " + n + " " +
+          (row === 0 ? "queue" : "storage") +
+          " slot " + (i + 1),
+          scene
+        );
+
+        slot.parent = root;
+
+        const position = center
+          .add(side.scale(lateral))
+          .add(forward.scale(depth));
+
+        position.y += row === 0 ? 0.20 : 0;
+
+        slot.position.copyFrom(position);
+        slots.push(slot);
+      }
+    }
+
+    // Preserve the existing two balls in their storage slots.
+    slots[6].position.copyFrom(a);
+    slots[7].position.copyFrom(b);
+
+    // Named local-space route anchors.
+    // These are calibration points, not visible meshes.
+    const retrievalEntry = center
+      .add(forward.scale(0.65));
+
+    retrievalEntry.y += 0.20;
+
+    const channelExit = center
+      .add(forward.scale(0.15));
+
+    channelExit.y += 0.20;
+
+    const leftEntry = center
+      .add(side.scale(-width * 0.5));
+
+    const rightEntry = center
+      .add(side.scale(width * 0.5));
+
+    leftEntry.y += 0.20;
+    rightEntry.y += 0.20;
+
+    const rack = {
+      root,
+      slots,
+      side,
+      forward,
+      anchors: {
+        retrievalEntry,
+        channelExit,
+        leftEntry,
+        rightEntry
+      },
+      assignments: new Map([
+        [ballIds(n)[0], 6],
+        [ballIds(n)[1], 7]
+      ])
+    };
+
+    const savedOffset = retrievalOffsets.get(n);
+
+    if (savedOffset) {
+      rack.anchors.retrievalEntry.addInPlace(savedOffset);
+    }
+
+    racks.set(n, rack);
+
+    console.log("P2G2 V5.6 READY", {
+      returnId: n,
+      upperSlots: 6,
+      storageSlots: 6,
+      occupied: balls.length
+    });
+
+    return rack;
+  }
+
+  // V5.7: Calibrate retrieval anchors without moving the return.
+  // Offsets are return-local and remain presentation-only.
+  const retrievalOffsets = new Map();
+
+  function calibrate(returnId, dx = 0, dy = 0, dz = 0) {
+    if (![1, 2].includes(returnId)) {
+      console.warn("P2G2 V5.7: invalid return", returnId);
+      return false;
+    }
+
+    if (![dx, dy, dz].every(Number.isFinite)) {
+      console.warn("P2G2 V5.7: invalid calibration");
+      return false;
+    }
+
+    const rack = setup(returnId);
+    if (!rack) return false;
+
+    const previous = retrievalOffsets.get(returnId) ||
+      new BABYLON.Vector3(0, 0, 0);
+
+    const delta = new BABYLON.Vector3(dx, dy, dz);
+    const next = previous.add(delta);
+
+    retrievalOffsets.set(returnId, next);
+
+    rack.anchors.retrievalEntry.addInPlace(delta);
+
+    console.log("P2G2 V5.7 ANCHOR CALIBRATION", {
+      returnId,
+      offset: {
+        x: +next.x.toFixed(4),
+        y: +next.y.toFixed(4),
+        z: +next.z.toFixed(4)
+      },
+      localEntry: {
+        x: +rack.anchors.retrievalEntry.x.toFixed(4),
+        y: +rack.anchors.retrievalEntry.y.toFixed(4),
+        z: +rack.anchors.retrievalEntry.z.toFixed(4)
+      },
+      worldEntry: (() => {
+        const p = toWorld(
+          rack.root,
+          rack.anchors.retrievalEntry
+        );
+
+        return {
+          x: +p.x.toFixed(4),
+          y: +p.y.toFixed(4),
+          z: +p.z.toFixed(4)
+        };
+      })()
+    });
+
+    return true;
+  }
+  function availableSlot(rack, destination, ballId) {
+    const first = destination === "upper" ? 0 : 6;
+    const occupied = new Set(
+      [...rack.assignments]
+        .filter(([id]) => id !== ballId)
+        .map(([, index]) => index)
+    );
+
+    // Lowest-numbered available slot, including reservations.
+    for (let i = first; i < first + 6; i++) {
+      if (!occupied.has(i)) return i;
+    }
+
+    return -1;
+  }
+
+  function routePoints(rack, ball, slotIndex, retrieval) {
+    const destination = rack.slots[slotIndex].position.clone();
+
+    if (retrieval) {
+      const branch = slotIndex < 3
+        ? rack.anchors.leftEntry
+        : rack.anchors.rightEntry;
+
+      return [
+        rack.anchors.retrievalEntry.clone(),
+        rack.anchors.channelExit.clone(),
+        branch.clone(),
+        destination
+      ];
+    }
+
+    const current = localPoint(
+      rack.root,
+      worldPoint(ball)
+    );
+
+    const midpoint = BABYLON.Vector3.Lerp(
+      current,
+      destination,
+      0.5
+    );
+
+    midpoint.y = Math.max(
+      current.y,
+      destination.y
+    ) + 0.08;
+
+    return [current, midpoint, destination];
+  }
+
+  function printPositions() {
+    const rows = [];
+
+    for (const n of [1, 2]) {
+      const rack = setup(n);
+      if (!rack) continue;
+
+      const anchorEntries = Object.entries(rack.anchors);
+
+      for (const [name, local] of anchorEntries) {
+        const world = toWorld(rack.root, local);
+
+        rows.push({
+          returnId: n,
+          name,
+          x: +world.x.toFixed(3),
+          y: +world.y.toFixed(3),
+          z: +world.z.toFixed(3),
+          occupiedBy: ""
+        });
+      }
+
+      rack.slots.forEach((slot, index) => {
+        const world = worldPoint(slot);
+
+        const occupiedBy =
+          [...rack.assignments]
+            .find(([, assigned]) => assigned === index)?.[0] || "";
+
+        rows.push({
+          returnId: n,
+          name: index < 6
+            ? "Queue " + (index + 1)
+            : "Storage " + (index - 5),
+          x: +world.x.toFixed(3),
+          y: +world.y.toFixed(3),
+          z: +world.z.toFixed(3),
+          occupiedBy
+        });
+      });
+    }
+
+    console.table(rows);
+    return rows;
+  }
+
+  async function changeVariant(ballId) {
+    const ball = find(ballId);
+    if (!ball) return false;
+
+    // P2G2-BALL-ROUTES-V57
+    // Reuse the established scene variant source.
+    const currentPath =
+      ball.metadata?.path ||
+      [...LAYOUT, ...LATE].find(e => e.id === ballId)?.path;
+
+    const group = currentPath && groupOf(currentPath);
+
+    if (!group) {
+      console.warn("P2G2 V5.6: no variant group", ballId);
+      return false;
+    }
+
+    const [, paths] = group;
+
+    if (paths.length < 2) return false;
+
+    const index = paths.indexOf(currentPath);
+    const nextPath = paths[(index + 1) % paths.length];
+
+    const replacement = await swapModel(ball, nextPath);
+
+    if (!replacement || replacement === ball) return false;
+
+    if (arr.sel === ball) {
+      arr.sel = replacement;
+      arrShow(replacement);
+    }
+
+    console.log("P2G2 V5.7 VARIANT HANDOFF", {
+      ball: ballId,
+      previousDisposed: ball.isDisposed(),
+      replacementId: replacement.metadata?.id,
+      replacementPath: replacement.metadata?.path,
+      selected: arr.sel === replacement
+    });
+
+    console.log("P2G2 V5.6 VARIANT", {
+      ball: ballId,
+      from: currentPath.split("/").pop(),
+      to: nextPath.split("/").pop()
+    });
+
+    return true;
+  }
+
+  async function transfer(ballId, destination, retrieval = false) {
+    if (busy.has(ballId) || transitions.has(ballId)) {
+      console.warn("P2G2 V5.6: ball already moving", ballId);
+      return false;
+    }
+
+    const match = /^Ball ([1-4])$/.exec(ballId);
+    if (!match) return false;
+
+    const n = Number(match[1]) <= 2 ? 1 : 2;
+    const rack = setup(n);
+
+    if (!rack) return false;
+
+    const oldSlot = rack.assignments.get(ballId);
+    const newSlot = availableSlot(rack, destination, ballId);
+
+    if (newSlot < 0) {
+      console.warn("P2G2 V5.6: queue/storage full", {
+        ball: ballId,
+        destination
+      });
+      return false;
+    }
+
+    if (oldSlot === newSlot && !retrieval) return true;
+
+    busy.add(ballId);
+
+    try {
+      if (retrieval) {
+        await changeVariant(ballId);
+      }
+
+      const ball = find(ballId);
+      if (!ball) return false;
+
+      const points = routePoints(
+        rack,
+        ball,
+        newSlot,
+        retrieval
+      );
+
+      // Reserve before movement begins.
+      rack.assignments.set(ballId, newSlot);
+
+      transitions.set(ballId, {
+        rackNumber: n,
+        slotIndex: newSlot,
+        points,
+        start: clock(),
+        duration: retrieval ? RETRIEVAL_MS : TRANSFER_MS,
+        previousWorld: null
+      });
+
+      console.log("P2G2 V5.7 RETRIEVAL DIAGNOSTIC", {
+        ball: ballId,
+        returnId: n,
+        selectedId: arr.sel?.metadata?.id,
+        variantPath: ball.metadata?.path ||
+          [...LAYOUT, ...LATE].find(e => e.id === ballId)?.path ||
+          null,
+        retrieval,
+        reservedSlot: newSlot + 1,
+        entryLocal: {
+          x: +rack.anchors.retrievalEntry.x.toFixed(4),
+          y: +rack.anchors.retrievalEntry.y.toFixed(4),
+          z: +rack.anchors.retrievalEntry.z.toFixed(4)
+        },
+        waypointCount: points.length
+      });
+
+      console.log("P2G2 BALL ROUTE V5.6", {
+        ball: ballId,
+        returnId: n,
+        fromSlot: oldSlot === undefined ? null : oldSlot + 1,
+        destinationSlot: newSlot + 1,
+        destination,
+        retrieval,
+        variant: ball.metadata?.path?.split("/").pop() || "",
+        waypoints: points.map(p => ({
+          x: +p.x.toFixed(3),
+          y: +p.y.toFixed(3),
+          z: +p.z.toFixed(3)
+        }))
+      });
+
+      return true;
+    } finally {
+      busy.delete(ballId);
+    }
+  }
+
+  const lastMatrices = new Map();
+
+  scene.onBeforeRenderObservable.add(() => {
+    for (const n of [1, 2]) {
+      const rack = setup(n);
+      if (!rack) continue;
+
+      rack.root.computeWorldMatrix(true);
+
+      const matrix = Array.from(rack.root.getWorldMatrix().m);
+      const previous = lastMatrices.get(n);
+
+      const changed = !previous ||
+        matrix.some((value, i) =>
+          Math.abs(value - previous[i]) > 0.000001
+        );
+
+      lastMatrices.set(n, matrix);
+
+      for (const [ballId, slotIndex] of rack.assignments) {
+        const ball = find(ballId);
+        if (!ball) continue;
+
+        const goal = worldPoint(rack.slots[slotIndex]);
+        const animation = transitions.get(ballId);
+
+        if (!animation) {
+          if (changed) ball.setAbsolutePosition(goal);
+          continue;
+        }
+
+        const t = Math.min(
+          1,
+          (clock() - animation.start) / animation.duration
+        );
+
+        const eased = t * t * (3 - 2 * t);
+        const points = animation.points;
+
+        const progress = eased * (points.length - 1);
+        const segment = Math.min(
+          points.length - 2,
+          Math.floor(progress)
+        );
+
+        const localT = Math.min(1, progress - segment);
+
+        const local = BABYLON.Vector3.Lerp(
+          points[segment],
+          points[segment + 1],
+          localT
+        );
+
+        const world = toWorld(rack.root, local);
+
+        if (animation.previousWorld) {
+          const distance = BABYLON.Vector3.Distance(
+            animation.previousWorld,
+            world
+          );
+
+          // Presentation-only rolling rotation.
+          ball.rotation.x += distance / ROLL_RADIUS;
+        }
+
+        ball.setAbsolutePosition(world);
+        animation.previousWorld = world.clone();
+
+        if (t >= 1) {
+          ball.setAbsolutePosition(goal);
+          transitions.delete(ballId);
+        }
+      }
+    }
+  });
+
+  window.addEventListener("keydown", async ev => {
+    const key = ev.key.toLowerCase();
+
+    if (!["g", "h", "j"].includes(key)) return;
+
+    if (ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey) {
+      return;
+    }
+
+    if (
+      /INPUT|SELECT|TEXTAREA/.test(ev.target?.tagName || "") ||
+      ev.target?.isContentEditable
+    ) {
+      return;
+    }
+
+    if (key === "j") {
+      ev.preventDefault();
+      printPositions();
+      return;
+    }
+
+    const selected = arr.sel?.metadata?.id;
+
+    if (!/^Ball [1-4]$/.test(selected || "")) return;
+
+    ev.preventDefault();
+
+    if (key === "h") {
+      await transfer(selected, "upper", true);
+    } else {
+      await transfer(
+        selected,
+        ev.shiftKey ? "storage" : "upper",
+        false
+      );
+    }
+  });
+
+  return {
+    setup,
+    transfer,
+    printPositions,
+    calibrate
+  };
+})();
+
 // Pinsetter logo panels: hung on the bowler side of each pinsetter, centred on its height
 (async () => {
   const want = [1, 2, 3, 4].map(i => `Pinsetter ${i}`);
